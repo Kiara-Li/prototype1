@@ -16,6 +16,23 @@
     steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('before', k < i); });
     notesEl.textContent = steps[i].dataset.notes || '';
     history.replaceState(null, '', `#${steps[i].id}`);
+    videos(steps[i]);
+  }
+
+  // 视频只在当前这一屏里存在：进来才加载并从头静音播放，离开就拿掉
+  function videos(on) {
+    $$('.frame[data-yt]').forEach((f) => {
+      const here = on && on.contains(f);
+      if (here && !f.firstElementChild) {
+        const id = f.dataset.yt;
+        const q = 'autoplay=1&mute=1&controls=0&loop=1&playlist=' + id
+                + '&playsinline=1&rel=0&modestbranding=1';
+        f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}"`
+                    + ` allow="autoplay; encrypted-media" allowfullscreen title="Demo video"></iframe>`;
+      } else if (!here && f.firstElementChild) {
+        f.innerHTML = '';
+      }
+    });
   }
   const indexOf = (id) => steps.findIndex((s) => s.id === id);
   const narrow = () => window.matchMedia('(max-width: 760px)').matches;

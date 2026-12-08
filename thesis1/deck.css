@@ -83,7 +83,34 @@ a { color: inherit; text-decoration: none; }
   align-items: center; justify-items: center; column-gap: var(--gut); }
 .folds img { width: auto; max-width: 100%; max-height: calc(var(--u) * 10); }
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gut); }
-.shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.shots.three { grid-template-columns: repeat(3, 1fr); }
+.shots img { width: 100%; max-width: none; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ---- 并排的两张、三张图 */
+.fig.two, .fig.three { display: grid; column-gap: var(--gut); align-items: center; }
+.fig.two { grid-template-columns: 1fr 1fr; }
+.fig.three { grid-template-columns: repeat(3, 1fr); }
+.fig.two img, .fig.three img { width: 100%; max-width: none; height: auto; }
+
+/* ---- 视频：上面一行标题，下面一个大视频。只有当前这一屏才会加载、播放 */
+.frame { position: relative; aspect-ratio: 16 / 9; background: #0d0d0d; margin: 0 auto;
+  height: calc(var(--u) * 34); width: auto; max-width: 100%; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.step.video-slide, .step.pair { display: flex; flex-direction: column; justify-content: center;
+  gap: calc(var(--u) * 2.4); }
+.head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gut); align-items: end; }
+.head .col-text { grid-column: 1 / 6; }
+.head .body { grid-column: 7 / 13; max-width: 50ch; }
+.step.video-slide .frame { height: calc(var(--u) * 36); }
+
+/* 2.c：左边视频，右边七层的那张图 */
+.duo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gut); align-items: center; }
+.duo .frame { grid-column: 1 / 9; width: 100%; height: auto; }
+.duo .tall { grid-column: 9 / 13; margin: 0; }
+.duo .tall img { width: 100%; height: auto; max-height: calc(var(--u) * 33); object-fit: contain; }
 
 /* ---- 讲稿（按 N 打开，只给自己看） */
 #notes { position: fixed; left: var(--m); right: var(--m); bottom: calc(var(--u) * 1.4);
@@ -103,4 +130,9 @@ body.notes #notes { display: block; }
   .cover .huge { font-size: calc(var(--u) * 9); }
   .folds { grid-template-columns: repeat(3, 1fr); row-gap: var(--gut); }
   .shots { grid-template-columns: repeat(2, 1fr); row-gap: var(--gut); }
+  .fig.two, .fig.three { grid-template-columns: 1fr; row-gap: var(--gut); }
+  .head, .duo { display: block; }
+  .head .body { margin-top: calc(var(--u) * 1.7); }
+  .frame { height: auto; width: 100%; margin-top: calc(var(--u) * 2.5); }
+  .duo .tall { margin-top: var(--gut); }
 }

@@ -16,6 +16,12 @@
 | 3 | `survey` | Research | Line-Drawing Survey | 作品集 p1 右侧：TRACE 问卷 |
 | 4 | `prototype1` | Outcome 02 | Prototype 1 | 作品集 p2 左侧：手势照片 + 01–05 五个页面 |
 | 5 | `feather` | Distribution | Paper Feather | 折纸原图（`look-up/assets/fold`）+ 四张街上的照片（原图） |
+| 6 | `cards` | Toward Prototype 2 | A Card Game | 你发的两张卡牌游戏照片 |
+| 7 | `p2a` | Prototype 2.a | NOTICE | YouTube `_AqPwxEZxcc`，静音自动循环 |
+| 8 | `p2b` | Prototype 2.b | Stickers | Living Archive 的 p2b-show 三张原图 |
+| 9 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 左 YouTube `lSMZauD6GKk`，右你发的七层那张图 |
+
+视频只有在当前这一屏才会加载并从头静音播放，翻走就卸掉，所以每次翻到都是从头播。**两个视频都要联网**，教室 wifi 不稳的话先在课前把页面打开放一遍让它缓存。
 
 ## 讲稿（页面里按 N 也能看到）
 
@@ -29,15 +35,25 @@
 
 **5 · Paper Feather** — 问题是：只有我站在旁边讲的时候网站才成立。除了改界面，我还得回答人怎么自己找到它。所以我把邀请折成一只纸羽毛，散在城市里——车上、花坛里、地铁格栅上、鸽子旁边。展开它就能看到网址。
 
+**6 · A Card Game** — 一副关于我们在城市里不加思索做出的判断的牌：一张动作牌（reach、hover、look for、read），一张条件牌（hands full、in a hurry、using a second language），再加一件街上的东西。四个人在没有规则的情况下玩，发明了四种不同的玩法。留给我的是：这些判断全都建立在有一个身体上。如果我们谁都变不成鸽子，凭什么觉得 AI 能变成我们？Prototype 2 就从这个问题开始。
+
+**7 · Prototype 2.a · NOTICE** — 让公司拿我们分享的东西训练 AI 的那个开关，埋在好几层设置里，没人会直接告诉你。NOTICE 是一个 Chrome 插件，你浏览时它去读这个网站公开的数据政策；网站只要说了可能把你的数据用于 AI 训练，页面上立刻出现一块黄色警告牌，点一下就跳到公司自己写这句话的那一页。想法来自实体空间：CCTV 的告示是法律要求必须明显的。我想把那种明显搬到屏幕上。
+
+**8 · Prototype 2.b · Stickers** — 这个才是对那个问题的直接回答：如果那些靠肌肉记忆、想都不想就做的动作，比如爬楼梯，被明确宣布要拿去训练 AI，人会怎么反应？我把 ChatGPT 的 "Improve the model for everyone" 这个设置连同它的界面一字不差地复制下来，做成 CCTV 告示贴在 2 West 二楼的楼梯间。在 ChatGPT 里这个选项在 Settings → Data Controls，默认是开的。我看到的是：有人很快读成一种对 AI 的讽刺，还有人直接在告示上写了回应。
+
+**9 · Prototype 2.c · Pull to Refresh** — 要真的教 AI 我们的手势，我就得去训练一个模型，那时意义就不再来自设计了。但这些手势本身还是抓着我，所以我顺着其中一个往回走。Pull to refresh 是为一个 Twitter 客户端发明的，今天到处都是，哪怕 app 自己就会更新，我们还是拉，因为拉着舒服。往回追，这个动作要老得多。这是一台纸做的手机，七层，每拉一次露出这个动作更早的一次生命——MUJI 的 CD 机、拉链、老虎机、卷帘、火警拉闸、卷轴、摘苹果的那只手。上面每一句都是文章、专利或判决书里的原文，没有一句是我自己写的。我把一个已经被翻译进数字世界的动作带回实体，然后问：如果这个翻译失败了会怎样。
+
 ## 还没做的（MD brief 里的其余部分）
 
-Prototype 2、Living Archive 截图、Thesis 2 三页（inquiry / 做什么测什么 / 春季时间线）、以及 Living Archive 本身的更新，都还没动。
+Living Archive 截图、Thesis 2 三页（inquiry / 做什么测什么 / 春季时间线）、以及 Living Archive 本身的更新，都还没动。
 
 ## 素材来源
 
 - `img/field.jpg` `img/book.jpg` `img/survey.jpg` `img/proto1.jpg`：从 `初版/Kexin-Kiara-Li_MADE_Portfolio.pdf` 第 1、2 页按 3 倍（5760 × 3240）切出来的，原文件里的斜体小标题已经涂掉，标题用页面自己的字重排。
 - `img/fold-1…5.png`：`look-up/assets/fold/` 的 step1 / 2 / 4 / 6 / 12。
 - `img/feather-city-1…4.jpg`：`桌面/final lookup/yaosilei/` 的 IMG_7831、7869、7865、7855 原图（作品集里那四张是它们的裁切版）。
+- `img/cards-1.jpg` `img/cards-2.jpg` `img/p2c-objects.jpg`：你在对话里发的三张（1466×1100、1464×1084、1326×1806）。如果有更大的原图，换掉会更锐。
+- `img/p2b-1…3.jpg`：Living Archive 的 `assets/img/p2b-show/full/` 里 img-6160、6151、6164，原图 2800×1867，缩到 1800 宽。
 
 ## 字体
 
