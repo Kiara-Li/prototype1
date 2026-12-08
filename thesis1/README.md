@@ -21,11 +21,14 @@
 | 8 | `p2b` | Prototype 2.b | Stickers | Living Archive 的 p2b-show 三张原图 |
 | 9 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 左 YouTube `lSMZauD6GKk`，右你发的七层那张图 |
 
-| 10 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 |
-| 11 | `make` | Thesis 2 · 02 | What I'll make and test | 三句话 |
-| 12 | `spring` | Thesis 2 · 03 | Spring 2027 | 六个节点的时间线 + 右下角 Labo 参考图 |
+| 10 | `archive` | Living Archive | Theme Race | 直接把 `/thesis-living-archive/race/` 开在页面里（活的，会自己跑） |
+| 11 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 |
+| 12 | `make` | Thesis 2 · 02 | What I'll make and test | 三句话 |
+| 13 | `spring` | Thesis 2 · 03 | Spring 2027 | 六个节点的时间线 + 右下角 Labo 参考图 |
 
-视频只有在当前这一屏才会加载并从头静音播放，翻走就卸掉，所以每次翻到都是从头播。**两个视频都要联网**，教室 wifi 不稳的话先在课前把页面打开放一遍让它缓存。
+视频和 Theme Race 都只有在当前这一屏才会加载，翻走就卸掉，所以每次翻到都是从头开始（视频静音自动播，race 从 W01 重新跑）。**这三样都要联网**，教室 wifi 不稳的话先在课前把页面打开放一遍。
+
+Theme Race 是真的把那一页开在 deck 里（它给的是 96 × 52 单位的窗口再整体缩到 0.6，所以排版和你自己打开时一样，整页都在）。
 
 ## 讲稿（页面里按 N 也能看到）
 
@@ -55,8 +58,7 @@
 
 ## 还没做的
 
-**作业要求里还差一条：至少一张 Living Archive 的截图。** 现在整个 deck 里没有。
-另外 Living Archive 本身的更新（Thesis 2 Proposal 拆成 Q1–Q15 的 node、Schedule 单独一个 node、Q4 配图）也还没动。
+Living Archive 本身的更新（Thesis 2 Proposal 拆成 Q1–Q15 的 node、Schedule 单独一个 node、Q4 配图）也还没动。
 
 ## 素材来源
 

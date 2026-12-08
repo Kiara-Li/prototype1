@@ -16,11 +16,21 @@
     steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('before', k < i); });
     notesEl.textContent = steps[i].dataset.notes || '';
     history.replaceState(null, '', `#${steps[i].id}`);
-    videos(steps[i]);
+    media(steps[i]);
   }
 
-  // 视频只在当前这一屏里存在：进来才加载并从头静音播放，离开就拿掉
-  function videos(on) {
+  // 视频和嵌进来的网站都只在当前这一屏里存在：
+  // 进来才加载（视频静音自动播，Theme Race 从头跑），离开就拿掉
+  function media(on) {
+    $$('.web-body[data-site]').forEach((w) => {
+      const here = on && on.contains(w);
+      if (here && !w.firstElementChild) {
+        w.innerHTML = `<iframe src="${w.dataset.site}" title="Living Archive"`
+                    + ` loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      } else if (!here && w.firstElementChild) {
+        w.innerHTML = '';
+      }
+    });
     $$('.frame[data-yt]').forEach((f) => {
       const here = on && on.contains(f);
       if (here && !f.firstElementChild) {
