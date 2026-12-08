@@ -21,6 +21,10 @@
 | 8 | `p2b` | Prototype 2.b | Stickers | Living Archive 的 p2b-show 三张原图 |
 | 9 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 左 YouTube `lSMZauD6GKk`，右你发的七层那张图 |
 
+| 10 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 |
+| 11 | `make` | Thesis 2 · 02 | What I'll make and test | 三句话 |
+| 12 | `spring` | Thesis 2 · 03 | Spring 2027 | 六个节点的时间线 + 右下角 Labo 参考图 |
+
 视频只有在当前这一屏才会加载并从头静音播放，翻走就卸掉，所以每次翻到都是从头播。**两个视频都要联网**，教室 wifi 不稳的话先在课前把页面打开放一遍让它缓存。
 
 ## 讲稿（页面里按 N 也能看到）
@@ -43,9 +47,16 @@
 
 **9 · Prototype 2.c · Pull to Refresh** — 要真的教 AI 我们的手势，我就得去训练一个模型，那时意义就不再来自设计了。但这些手势本身还是抓着我，所以我顺着其中一个往回走。Pull to refresh 是为一个 Twitter 客户端发明的，今天到处都是，哪怕 app 自己就会更新，我们还是拉，因为拉着舒服。往回追，这个动作要老得多。这是一台纸做的手机，七层，每拉一次露出这个动作更早的一次生命——MUJI 的 CD 机、拉链、老虎机、卷帘、火警拉闸、卷轴、摘苹果的那只手。上面每一句都是文章、专利或判决书里的原文，没有一句是我自己写的。我把一个已经被翻译进数字世界的动作带回实体，然后问：如果这个翻译失败了会怎样。
 
-## 还没做的（MD brief 里的其余部分）
+## Thesis 2 三页的来源
 
-Living Archive 截图、Thesis 2 三页（inquiry / 做什么测什么 / 春季时间线）、以及 Living Archive 本身的更新，都还没动。
+文字是你给的定稿，一个字没改（第 1 页三句含 Q13 的 position，第 2 页三句含测试那句）。
+时间线上的日期：1/22 开课、2/12 Thesis Exchange、3/12 终稿、4/16 客座终评、4/23 Thesis Fair；
+一月第一件事标成白色的那根刻度（Week of Jan 5）。
+
+## 还没做的
+
+**作业要求里还差一条：至少一张 Living Archive 的截图。** 现在整个 deck 里没有。
+另外 Living Archive 本身的更新（Thesis 2 Proposal 拆成 Q1–Q15 的 node、Schedule 单独一个 node、Q4 配图）也还没动。
 
 ## 素材来源
 

@@ -112,6 +112,39 @@ a { color: inherit; text-decoration: none; }
 .duo .tall { grid-column: 9 / 13; margin: 0; }
 .duo .tall img { width: 100%; height: auto; max-height: calc(var(--u) * 33); object-fit: contain; }
 
+/* ---- Thesis 2：三句话，一句一块 */
+.lead { margin: 0; font-size: calc(var(--u) * 1.45); line-height: 1.26;
+  letter-spacing: -0.012em; max-width: 44ch; }
+.says { grid-column: 5 / 13; display: flex; flex-direction: column; gap: calc(var(--u) * 2.4); }
+/* 标题跟第一句对齐，不要吊在中间 */
+.col-text:has(+ .says) { align-self: start; margin-top: calc(var(--u) * 2.1); }
+.says .st .label { display: block; margin-bottom: calc(var(--u) * 0.7); }
+.split .says ~ * { grid-column: 1 / 5; }
+
+/* ---- 春季时间线 */
+.step.timeline-slide { display: flex; flex-direction: column; justify-content: center;
+  gap: calc(var(--u) * 4); }
+.timeline { display: grid; grid-template-columns: 1.6fr 1.6fr 1fr 1.4fr 1fr 1.3fr;
+  column-gap: var(--gut); border-top: 1px solid var(--line); }
+.tl { position: relative; padding-top: calc(var(--u) * 1.5); }
+.tl::before { content: ''; position: absolute; left: 0; top: 0; width: 1px;
+  height: calc(var(--u) * 0.8); background: var(--line); }
+.tl.first::before { width: 2px; height: calc(var(--u) * 1.2); background: var(--ink); }
+.tl .when { display: block; font-family: var(--mono); font-weight: 100; font-size: var(--cap);
+  letter-spacing: 0.14em; color: var(--mut); }
+.tl.first .when { color: var(--ink); }
+.tl .what { margin: calc(var(--u) * 0.5) 0 0; font-size: calc(var(--u) * 1.25);
+  line-height: 1.14; letter-spacing: -0.015em; font-weight: 500; }
+.tl .how { margin: calc(var(--u) * 0.9) 0 0; font-size: var(--cap); line-height: 1.36;
+  color: var(--mut); }
+
+/* 角落里的参考图 */
+.ref { position: absolute; right: var(--m); bottom: calc(var(--u) * 3); margin: 0;
+  width: calc(var(--u) * 15); }
+.ref img { width: 100%; height: auto; }
+.ref figcaption { margin-top: calc(var(--u) * 0.6); font-family: var(--mono); font-weight: 100;
+  font-size: var(--cap); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); }
+
 /* ---- 讲稿（按 N 打开，只给自己看） */
 #notes { position: fixed; left: var(--m); right: var(--m); bottom: calc(var(--u) * 1.4);
   font-family: var(--mono); font-weight: 300; font-size: var(--cap); line-height: 1.5;
@@ -131,7 +164,10 @@ body.notes #notes { display: block; }
   .folds { grid-template-columns: repeat(3, 1fr); row-gap: var(--gut); }
   .shots { grid-template-columns: repeat(2, 1fr); row-gap: var(--gut); }
   .fig.two, .fig.three { grid-template-columns: 1fr; row-gap: var(--gut); }
-  .head, .duo { display: block; }
+  .head, .duo, .says { display: block; }
+  .says .st + .st { margin-top: calc(var(--u) * 2.4); }
+  .timeline { grid-template-columns: 1fr; row-gap: calc(var(--u) * 2); }
+  .ref { position: static; width: 60%; margin-top: calc(var(--u) * 3); }
   .head .body { margin-top: calc(var(--u) * 1.7); }
   .frame { height: auto; width: 100%; margin-top: calc(var(--u) * 2.5); }
   .duo .tall { margin-top: var(--gut); }
