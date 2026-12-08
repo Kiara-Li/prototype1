@@ -1,0 +1,65 @@
+// Thesis 1 期末演示：一屏一屏往下讲
+//   ← → / 空格 / 滚轮 / 左右滑 翻页 · Home End 首尾 · F 全屏 · N 讲稿
+//   地址后面的 #id 直接打开那一屏
+
+(() => {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const steps = $$('.step');
+  const notesEl = $('#notes');
+  let cur = -1;
+
+  function go(i) {
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    if (i === cur) return;
+    cur = i;
+    steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('before', k < i); });
+    notesEl.textContent = steps[i].dataset.notes || '';
+    history.replaceState(null, '', `#${steps[i].id}`);
+  }
+  const indexOf = (id) => steps.findIndex((s) => s.id === id);
+  const narrow = () => window.matchMedia('(max-width: 760px)').matches;
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(steps.length - 1);
+    else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('notes');
+    else if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    }
+  });
+
+  let wheelAt = 0, wheelSum = 0;
+  window.addEventListener('wheel', (e) => {
+    if (narrow()) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now - wheelAt < 800) return;
+    wheelSum += e.deltaY;
+    if (Math.abs(wheelSum) > 60) { go(cur + Math.sign(wheelSum)); wheelAt = now; wheelSum = 0; }
+  }, { passive: false });
+
+  let touch = null;
+  window.addEventListener('touchstart', (e) => { touch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+  window.addEventListener('touchend', (e) => {
+    if (!touch || narrow()) return;
+    const dx = e.changedTouches[0].clientX - touch.x;
+    const dy = e.changedTouches[0].clientY - touch.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    touch = null;
+  });
+
+  // 不让一个词单独落到最后一行（标题不动，标题要能自己换行）
+  $$('.body, .cap').forEach((e) => {
+    if (e.children.length) return;
+    e.textContent = e.textContent.replace(/\s+(\S+)\s*$/, ' $1');
+  });
+
+  const start = indexOf(location.hash.slice(1));
+  go(start >= 0 ? start : 0);
+  window.addEventListener('hashchange', () => { const i = indexOf(location.hash.slice(1)); if (i >= 0) go(i); });
+})();

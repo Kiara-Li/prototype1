@@ -1,0 +1,45 @@
+# Thesis 1 期末演示 · 第一部分（Look Up）
+
+本地：`http://localhost:8765/thesis1/`（根目录起 `python3 -m http.server 8765`）
+线上：`https://kiara-li.github.io/prototype1/thesis1/`
+
+操作：`←` `→` / 空格 / 滚轮翻页 · `F` 全屏 · `N` 讲稿（只有讲的人看得见，投影上也会显示，所以上台前先确认是不是关着的）
+地址后面加 `#field` `#book` `#survey` `#prototype1` `#feather` 可以直接跳到某一屏。
+
+## 这一部分的六屏
+
+| # | id | 标签 | 标题 | 图 |
+|---|----|------|------|----|
+| 0 | `cover` | — | Look Up | — |
+| 1 | `field` | Research | Field Research | 作品集 p1 右上：四个高度的鸽子 + 街道设施图纸 |
+| 2 | `book` | Outcome 01 | 256 Book | 作品集 p1 中下：四个书的跨页 |
+| 3 | `survey` | Research | Line-Drawing Survey | 作品集 p1 右侧：TRACE 问卷 |
+| 4 | `prototype1` | Outcome 02 | Prototype 1 | 作品集 p2 左侧：手势照片 + 01–05 五个页面 |
+| 5 | `feather` | Distribution | Paper Feather | 折纸原图（`look-up/assets/fold`）+ 四张街上的照片（原图） |
+
+## 讲稿（页面里按 N 也能看到）
+
+**1 · Field Research** — 鸽子停在为人造的东西上：壁灯、路灯、防火梯、路灯横臂，城市的每个高度上都有。我把纽约各处拍到的鸽子按停留高度排序，再和城市自己的街道设施安装标准对照。高度是人和鸽子共用的那一个量度。
+
+**2 · 256 Book** — 书的结构就是城市的结构：章节和页码跟着安装高度走，每翻一页就往上走一层。每个跨页把一张人的有名照片和一只用同一结构、在同一高度的鸽子放在一起。
+
+**3 · Line-Drawing Survey** — 书用的是别人的有名照片。我想要离眼前的人更近的东西，所以做了问卷：把你在每座城市的时间画成一条线，再写下你记得的动物和植物。项目从有名的图像转向个人对城市的记忆。记起物种最多的那位朋友，是在那座城市最开心的。
+
+**4 · Prototype 1** — 网站用两个动作来走：用双手框住一只鸽子把它收下来，抬头往上爬。你一直往上穿过这座城市。路上网站会问你一些事，你自己打字回答——窗外能看见什么、上一次抬头时天是什么颜色——这样你自己的记忆被带回来，也看见那些你从没决定过、却一直和鸽子共享的地方。
+
+**5 · Paper Feather** — 问题是：只有我站在旁边讲的时候网站才成立。除了改界面，我还得回答人怎么自己找到它。所以我把邀请折成一只纸羽毛，散在城市里——车上、花坛里、地铁格栅上、鸽子旁边。展开它就能看到网址。
+
+## 还没做的（MD brief 里的其余部分）
+
+Prototype 2、Living Archive 截图、Thesis 2 三页（inquiry / 做什么测什么 / 春季时间线）、以及 Living Archive 本身的更新，都还没动。
+
+## 素材来源
+
+- `img/field.jpg` `img/book.jpg` `img/survey.jpg` `img/proto1.jpg`：从 `初版/Kexin-Kiara-Li_MADE_Portfolio.pdf` 第 1、2 页按 3 倍（5760 × 3240）切出来的，原文件里的斜体小标题已经涂掉，标题用页面自己的字重排。
+- `img/fold-1…5.png`：`look-up/assets/fold/` 的 step1 / 2 / 4 / 6 / 12。
+- `img/feather-city-1…4.jpg`：`桌面/final lookup/yaosilei/` 的 IMG_7831、7869、7865、7855 原图（作品集里那四张是它们的裁切版）。
+
+## 字体
+
+Neue Haas Grotesk（45 Light 正文 / 65 Medium 标题）在这台电脑上没找到字体文件，页面里写的是「本机装了就用，没装退回 Helvetica Neue」。Helvetica Neue 是它的同源字体，形状最接近，投影上几乎看不出差别。如果你手上有 NHG 的 woff2 / otf，丢进 `fonts/` 我再接上去。
+TWK Everett Mono Thin 已经从 `~/Downloads/TWKEverettMono.zip` 取了 woff2 放进 `fonts/`，小标签用的就是它。

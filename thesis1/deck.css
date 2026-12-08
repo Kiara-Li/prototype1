@@ -1,0 +1,106 @@
+/* Thesis 1 · 期末演示（第一部分：Look Up）
+   黑底白字，排版跟作品集那两页一致：
+   Neue Haas Grotesk（正文 45 Light / 标题 65 Medium，斜体用在小标题）
+   TWK Everett Mono Thin 只用在最小的标签上。
+   网格单位 --u = 画面宽 / 96，整页按 16:9 缩放，所以投影和笔记本上一模一样。
+   字号只有四种：.t1 标题 · .t2 小标题 · .body 正文 · .cap 图注。 */
+
+@font-face { font-family: "TWK Everett Mono"; font-weight: 100;
+  src: url("../fonts/TWKEverettMono-Thin.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "TWK Everett Mono"; font-weight: 300;
+  src: url("../fonts/TWKEverettMono-Light.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --u: min(calc(100vw / 96), calc(100vh / 54));
+  --bg: #000; --ink: #fff; --mut: #8c8c8c; --line: #3a3a3a;
+  /* 作品集用的 Neue Haas Grotesk：本机装了就用，没装就退回 Helvetica Neue（同一个来源，形状最接近） */
+  --sans: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "NHaasGroteskDSPro",
+          "Neue Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "TWK Everett Mono", "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.3, 0, .2, 1);
+  --m: calc(var(--u) * 5.5);      /* 左右边距 */
+  --gut: calc(var(--u) * 1.6);    /* 栏间距 */
+  --t1: calc(var(--u) * 3.1);
+  --t2: calc(var(--u) * 1.75);
+  --body: calc(var(--u) * 1.18);
+  --cap: calc(var(--u) * 0.92);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ---- 四种字 */
+.t1, .t2 { margin: 0; font-weight: 500; text-wrap: balance; }
+.t1 { font-size: var(--t1); line-height: 1.04; letter-spacing: -0.025em; }
+.t2 { font-size: var(--t2); line-height: 1.12; letter-spacing: -0.015em; font-style: italic; }
+.body { margin: 0; font-size: var(--body); line-height: 1.38; letter-spacing: -0.005em; max-width: 34ch; }
+.body + .body { margin-top: calc(var(--u) * 1.1); }
+.cap { margin: 0; font-size: var(--cap); line-height: 1.32; color: var(--mut); }
+.label { font-family: var(--mono); font-weight: 100; font-size: var(--cap);
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--mut); }
+
+/* ---- 每一屏 */
+#deck { position: fixed; inset: 0; }
+.step { position: absolute; inset: 0; padding: calc(var(--u) * 4.5) var(--m);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut);
+  align-content: center; align-items: center;
+  opacity: 0; visibility: hidden; transform: translateY(calc(var(--u) * 0.9));
+  transition: opacity 420ms var(--ease), transform 560ms var(--ease), visibility 0s 420ms; }
+.step.on { opacity: 1; visibility: visible; transform: none;
+  transition: opacity 420ms var(--ease), transform 560ms var(--ease), visibility 0s; }
+.step.before { transform: translateY(calc(var(--u) * -0.9)); }
+
+.col-text { align-self: center; }
+.col-text .label { display: block; margin-bottom: calc(var(--u) * 0.9); }
+.col-text .t1 + .body { margin-top: calc(var(--u) * 1.7); }
+
+/* 左边文字 4 栏 / 右边图 8 栏 */
+.split .col-text { grid-column: 1 / 5; }
+.split .fig { grid-column: 5 / 13; }
+.split.wide .col-text { grid-column: 1 / 4; }
+.split.wide .fig { grid-column: 4 / 13; }
+.fig { margin: 0; display: flex; justify-content: center; }
+/* 图再高也不会超出一屏：54u 高，上下各留 4.5u */
+.fig img { width: auto; max-width: 100%; max-height: calc(var(--u) * 44); height: auto; }
+
+/* ---- 封面 */
+.cover { align-content: end; }
+.cover .huge { grid-column: 1 / 9; margin: 0; font-weight: 500;
+  font-size: calc(var(--u) * 11); line-height: 0.86; letter-spacing: -0.045em; }
+.cover .who { grid-column: 1 / 13; display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: calc(var(--u) * 3); padding-top: calc(var(--u) * 1); border-top: 1px solid var(--line); }
+.cover .label.top { grid-column: 1 / 13; margin-bottom: calc(var(--u) * 1.4); }
+
+/* ---- 羽毛那一屏：上面一排折纸，下面四张街上的照片 */
+.step.feather { display: flex; flex-direction: column; justify-content: center;
+  gap: calc(var(--u) * 2.4); }
+.feather .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gut); align-items: center; }
+.feather .col-text { grid-column: 1 / 5; }
+.folds { grid-column: 5 / 13; display: grid; grid-template-columns: repeat(5, 1fr);
+  align-items: center; justify-items: center; column-gap: var(--gut); }
+.folds img { width: auto; max-width: 100%; max-height: calc(var(--u) * 10); }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gut); }
+.shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ---- 讲稿（按 N 打开，只给自己看） */
+#notes { position: fixed; left: var(--m); right: var(--m); bottom: calc(var(--u) * 1.4);
+  font-family: var(--mono); font-weight: 300; font-size: var(--cap); line-height: 1.5;
+  color: #d8d8d8; background: #141414; border: 1px solid var(--line);
+  padding: calc(var(--u) * 1) calc(var(--u) * 1.2); white-space: pre-wrap; display: none; z-index: 9; }
+body.notes #notes { display: block; }
+
+/* ---- 手机上就一屏一屏往下滚 */
+@media (max-width: 760px) {
+  :root { --u: min(calc(100vw / 42), calc(100vh / 64)); --m: calc(var(--u) * 2.5); }
+  html, body { overflow: auto; height: auto; }
+  #deck { position: static; }
+  .step { position: static; display: block; opacity: 1; visibility: visible; transform: none;
+    padding: calc(var(--u) * 5) var(--m); }
+  .fig { margin-top: calc(var(--u) * 2.5); }
+  .cover .huge { font-size: calc(var(--u) * 9); }
+  .folds { grid-template-columns: repeat(3, 1fr); row-gap: var(--gut); }
+  .shots { grid-template-columns: repeat(2, 1fr); row-gap: var(--gut); }
+}
