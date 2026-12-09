@@ -35,7 +35,7 @@ img { display: block; max-width: 100%; }
 .t1 { margin: 0; font-weight: 500; font-size: var(--t1); line-height: 1.04;
   letter-spacing: -0.025em; text-wrap: balance; }
 .t2 { margin: 0; font-weight: 300; font-size: var(--t2); line-height: 1.24;
-  letter-spacing: -0.012em; max-width: 42ch; }
+  letter-spacing: -0.012em; }
 .body { margin: 0; font-weight: 300; font-size: var(--body); line-height: 1.4;
   letter-spacing: -0.004em; max-width: 36ch; }
 .body + .body { margin-top: calc(var(--u) * 1.1); }
@@ -126,7 +126,7 @@ img { display: block; max-width: 100%; }
 .web-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ---- Thesis 2：三句话，一句一块 */
-.says { grid-column: 5 / 13; display: flex; flex-direction: column; gap: calc(var(--u) * 2.4); }
+.says { grid-column: 6 / 13; display: flex; flex-direction: column; gap: calc(var(--u) * 2.4); }
 .says .st .label { margin-bottom: calc(var(--u) * 0.7); }
 /* 标题跟第一句对齐，不要吊在中间 */
 .col-text:has(+ .says) { align-self: start; margin-top: calc(var(--u) * 2.1); }
