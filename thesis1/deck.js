@@ -60,14 +60,18 @@
     }
   });
 
-  let wheelAt = 0, wheelSum = 0;
+  // 滚轮翻页。刚打开那一下浏览器自己会扔一个滚动事件进来，所以先压住 1.2 秒，
+  // 不然一进页面就自动跳到下一屏；手指蹭一下的小抖动也不算数。
+  let wheelAt = performance.now() + 400, wheelSum = 0;
   window.addEventListener('wheel', (e) => {
     if (narrow()) return;
     e.preventDefault();
     const now = performance.now();
     if (now - wheelAt < 800) return;
+    if (Math.abs(e.deltaY) < 4) return;
+    if (wheelSum && Math.sign(e.deltaY) !== Math.sign(wheelSum)) wheelSum = 0;
     wheelSum += e.deltaY;
-    if (Math.abs(wheelSum) > 60) { go(cur + Math.sign(wheelSum)); wheelAt = now; wheelSum = 0; }
+    if (Math.abs(wheelSum) > 90) { go(cur + Math.sign(wheelSum)); wheelAt = now; wheelSum = 0; }
   }, { passive: false });
 
   let touch = null;
@@ -81,7 +85,7 @@
   });
 
   // 不让一个词单独落到最后一行（标题不动，标题要能自己换行）
-  $$('.body, .cap').forEach((e) => {
+  $$('.body').forEach((e) => {
     if (e.children.length) return;
     e.textContent = e.textContent.replace(/\s+(\S+)\s*$/, ' $1');
   });

@@ -3,44 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kiara Li · Thesis 1 Final</title>
-<link rel="stylesheet" href="deck.css">
+<title>Kiara Li · Thesis 1 Final Presentation</title>
+<link rel="stylesheet" href="deck.css?v=2">
 </head>
 <body>
-<!-- Thesis 1 期末演示，第一部分：Look Up
-     field research → 256 book → line-drawing survey → prototype 1 → 纸羽毛
-     每一屏：小标签（这是什么）+ 名字 + 一两句话。讲的内容在 data-notes 里，按 N 打开。
+<!-- Thesis 1 · Final Presentation（12/11）
+     封面 → Look Up（field research · 256 book · survey · prototype 1 · feather）
+     → turning point（card game）→ Prototype 2.a / 2.b / 2.c → Living Archive
+     → Thesis 2 三屏（题目用老师作业里的说法）
+     每一屏：一个标题 + 一两句话。要讲的内容在 data-notes 里，按 N 打开。
      ← → / 空格 / 滚轮 翻页；F 全屏。
-     图是从作品集那两页按 3 倍分辨率切的（标题已经切掉，用页面自己的字排）；羽毛那屏用原图。 -->
+     字号只有三种（.t1 / .t2 / .body），别加第四种。 -->
 
 <main id="deck">
 
   <!-- ============================================ 00 封面 -->
   <section class="step cover" id="cover">
-    <p class="label top">Project 1 · Sep – Oct 2026</p>
-    <h1 class="huge">Look<br>Up</h1>
-    <div class="who">
-      <p class="cap">Kiara Li · BFA Communication Design · Thesis 1</p>
-      <p class="cap">A photobook and a website about pigeons above eye level</p>
-    </div>
+    <p class="label">Kiara Li · BFA Communication Design</p>
+    <h1 class="t1">Thesis 1<br>Final Presentation</h1>
+    <p class="body mut when">December 11, 2026</p>
   </section>
 
   <!-- ============================================ 01 field research -->
   <section class="step split" id="field"
-    data-notes="Where it started. I kept seeing pigeons standing on things that were built for people — a wall light, a lamppost, a fire escape, a streetlight arm. They sit at every height of the city. So I photographed them across New York, sorted the photos by how high the bird was, and put those heights next to the city's own installation standards for street furniture. Height is the one measure both sides share.">
+    data-notes="So, here is my Thesis 1 presentation. I'll start with the research behind the 256 Book. I kept seeing pigeons standing on things that were built for people — a wall light, a lamppost, a fire escape, a streetlight arm. They perch at every height of the city. So I photographed them across New York, sorted the photos by how high the bird was, and put those heights next to the city's own installation standards for street furniture. Height is the one measure both sides share.">
     <div class="col-text">
-      <p class="label">Research</p>
+      <p class="label">Research for the 256 Book</p>
       <h2 class="t1">Field Research</h2>
-      <p class="body">Pigeons perch at every height of the city, on things built for people. I sorted my photos by height and compared them with the city’s installation standards.</p>
+      <p class="body">I noticed that pigeons perch at every height of the city, on things built from a person’s point of view. So I sorted my photos by height and compared them with the city’s installation standards.</p>
     </div>
     <figure class="fig"><img src="img/field.jpg" alt="Pigeons photographed at four heights, beside city street-furniture drawings"></figure>
   </section>
 
   <!-- ============================================ 02 256 book -->
   <section class="step split" id="book"
-    data-notes="Outcome one, the 256 book. The structure of the book is the structure of the city: sections and page numbers follow installation heights, so every page turn moves you further up. On each spread a famous photograph of people sits beside a pigeon using the same structure at the same height.">
+    data-notes="That became the 256 Book. The structure of the book is the structure of the city: sections and page numbers follow installation heights, so every page turn moves you further up. On each spread a famous photograph of people sits beside a pigeon using the same structure at the same height. Reading it, you climb.">
     <div class="col-text">
-      <p class="label">Outcome 01</p>
       <h2 class="t1">256 Book</h2>
       <p class="body">A photobook structured by height, so each page turn moves further up the city. Every spread pairs a famous photograph of people with a pigeon on the same structure.</p>
     </div>
@@ -49,32 +47,29 @@
 
   <!-- ============================================ 03 line-drawing survey -->
   <section class="step split" id="survey"
-    data-notes="The book leans on famous photographs — other people's images. I wanted something closer to the people in front of me, so I ran a survey: draw your time in each city as one line, then list the animals and plants you remember. That turned the project from famous pictures toward personal memory of a city. The friend who remembered the most species was the one who was happiest there.">
+    data-notes="The book leans on famous photographs — other people's images. I wanted the attachment to come from the person in front of me, so I ran a survey: draw your time in each city as one line, then list the animals and plants you remember. That turned the project from famous pictures toward a person's own memory of a city. The friend who remembered the most species was the one who was happiest there.">
     <div class="col-text">
-      <p class="label">Research</p>
       <h2 class="t1">Line&#8209;Drawing Survey</h2>
-      <p class="body">Looking for something more personal than famous photographs. People drew their time in a city as one line, then listed the animals they remembered.</p>
+      <p class="body">The book works with famous photographs. I wanted a more personal attachment between a person and a city, so I asked people to draw their time in a city as one line, and to list the animals they remembered.</p>
     </div>
     <figure class="fig"><img src="img/survey.jpg" alt="TRACE survey sheets: one line per person per city, with the animals and plants they remembered"></figure>
   </section>
 
   <!-- ============================================ 04 prototype 1：网站 -->
   <section class="step split wide" id="prototype1"
-    data-notes="Prototype 1, the website. You navigate it with two gestures: you make a frame with your hands to catch a pigeon, and you tilt your head up to climb. You keep moving upward through the city. On the way the site asks you things and you type your own answers back — what you can see from your window, what colour the sky was last time you looked up — so your own memories come back, and you notice the places where you have been sharing space with pigeons without ever deciding to.">
+    data-notes="Then the website. It is navigated by height. You arrive, you answer a question about your city, and you move upward with two gestures: you frame a pigeon with your hands to collect it, and you tilt your head up to climb. On the way the site asks you things and you type your own answers back — what you can see from your window, what colour the sky was last time you looked up — so your own memories come back, and you notice the places where you have been sharing space with pigeons without ever deciding to. At the end, what you collected is printed as a feather.">
     <div class="col-text">
-      <p class="label">Outcome 02</p>
       <h2 class="t1">Prototype 1</h2>
-      <p class="body">A website you move through with two gestures: frame a pigeon with your hands, tilt your head up to climb. It asks what you remember of your city as you go.</p>
+      <p class="body">A website navigated by height, with two gestures: frame a pigeon with your hands to collect it, tilt your head up to climb. It asks what you remember of your city, and prints what you collected as a feather.</p>
     </div>
     <figure class="fig"><img src="img/proto1.jpg" alt="The gesture-based website: framing a pigeon with both hands, and the five screens of the site"></figure>
   </section>
 
   <!-- ============================================ 05 纸羽毛 -->
   <section class="step feather" id="feather"
-    data-notes="One problem: the site only worked when I was standing next to someone to explain it. Beyond fixing the interface, I had to answer how people would find it on their own. So I folded the invitation into a paper feather and left them around the city — on a car, in a planter, on a grate, next to a pigeon. Unfold one and you find the address.">
+    data-notes="Then I had to think about how to actually bring people to the site. The site only worked when I was standing next to someone to explain it. So I folded the invitation into a paper feather and left them around the city — on a car, in a planter, on a grate, next to a pigeon. Unfold one and you find the address.">
     <div class="top">
       <div class="col-text">
-        <p class="label">Distribution</p>
         <h2 class="t1">Paper Feather</h2>
         <p class="body">The site only worked when I was there to explain it. So I folded the invitation into a feather and left them around the city.</p>
       </div>
@@ -94,14 +89,14 @@
     </div>
   </section>
 
-  <!-- ============================================ 06 卡牌游戏（Prototype 2 之前） -->
+  <!-- ============================================ 06 卡牌游戏：转折点 -->
   <section class="step split wide" id="cards"
-    data-notes="Between the two prototypes. I made a deck of cards about the decisions we make in the city without noticing: an action card — reach, hover, look for, read — a condition like hands full, in a hurry, using a second language, and a thing in the street to use it on. Four people played it with no rules and each invented a different game. What it left me with is that all of that judgement comes from having a body: the senses, the distance, the reach. If none of us can become pigeons, why do we assume an AI can become us? That question is where Prototype 2 starts.">
+    data-notes="This is the turning point. In the book I was watching how an animal's body meets the city: its size, its reach, the height it can use. Then I turned the question around. How do people navigate the same city? We read signifiers — a sign, a button, the height of a stair — and very often we react before the mind arrives. So I made a card game out of those reactions: an action card like reach, hover, look for or read, a condition like hands full, in a hurry, or using a second language, and a thing in the street to use it on. Four people played it with no rules and each invented a different game.">
     <div class="col-text">
       <p class="label">Toward Prototype 2</p>
       <h2 class="t1">A Card Game</h2>
-      <p class="body">A deck about the judgements we make in the city without noticing: an action, a condition like hands full or in a hurry, and a thing to use it on.</p>
-      <p class="body">All of it rests on having a body. If none of us can become pigeons, why do we assume an AI can become us?</p>
+      <p class="body">The turning point. In the book I watched how an animal’s body meets the city. Here I turned it around: how do people navigate the same city?</p>
+      <p class="body">We read signifiers — a sign, a button, the height of a stair — and often we react before the mind arrives. So I made a game out of those reactions.</p>
     </div>
     <figure class="fig two">
       <img src="img/cards-2.jpg" alt="The cards laid out on a table: action, condition, distance and picture cards">
@@ -110,27 +105,26 @@
   </section>
 
   <!-- ============================================ 07 Prototype 2.a · NOTICE -->
-  <section class="step video-slide" id="p2a"
-    data-notes="Prototype 2.a, NOTICE. The settings that let companies train AI on what we share are buried several menus deep, and users are rarely told directly. NOTICE is a Chrome extension that reads a site's public data policies while you browse; when a site says it may use your data for AI training, a yellow warning sign appears on the page, and clicking it opens the page where the company says so. The idea came from physical space: a CCTV sign has to be visible by law. I wanted to bring that kind of visible warning onto the screen.">
-    <div class="head">
-      <div class="col-text">
-        <p class="label">Prototype 2.a</p>
-        <h2 class="t1">NOTICE</h2>
-      </div>
-      <p class="body">A Chrome extension that puts a yellow warning sign on a page the moment a site says it may use your data to train AI. In physical space that sign is required; on screen it is buried in a settings menu.</p>
+  <section class="step split" id="p2a"
+    data-notes="From there I started thinking about those unconscious actions, and what happens if we hand them to AI: how a model would go about learning human behaviour. Then I turned that around too. In physical space, a camera has to carry a sign — it is required to be visible. Online, the setting that lets a company train on what we share sits several menus deep and nobody tells you. So NOTICE is a Chrome extension that reads a site's public data policies while you browse; when a site says it may use your data for AI training, a yellow warning sign appears on the page, and clicking it opens the page where the company says so.">
+    <div class="col-text">
+      <p class="label">Prototype 2.a</p>
+      <h2 class="t1">NOTICE</h2>
+      <p class="body">I started asking what happens if those unconscious actions are handed to AI. In the street a camera has to carry a sign; online, the same notice does not exist.</p>
+      <p class="body">So I built one: a Chrome extension that puts a warning on the page the moment a site says it may use your data to train AI.</p>
     </div>
     <div class="frame" data-yt="_AqPwxEZxcc"></div>
   </section>
 
-  <!-- ============================================ 08 Prototype 2.b · Stickers -->
+  <!-- ============================================ 08 Prototype 2.b -->
   <section class="step pair" id="p2b"
-    data-notes="Prototype 2.b, the stickers. This is the direct answer to the question: if the actions we do without thinking, carried by muscle memory, like climbing stairs, were announced as training data, how would people react? I reproduced ChatGPT's setting 'Improve the model for everyone' and its interface word for word, and posted it in the second-floor stairwell of 2 West as a CCTV notice. In ChatGPT that option sits under Settings, Data Controls, and is on by default. Some people read it straight away as satire of AI, and some went further and wrote back on the notice itself.">
+    data-notes="Then the stairwell. This one answers the question directly: if even the actions we do without thinking, carried by muscle memory, like climbing stairs, were announced as training data, how would people react? I reproduced ChatGPT's setting, Improve the model for everyone, and its interface word for word, and posted it in the second-floor stairwell of 2 West as a CCTV notice. In ChatGPT that option sits under Settings, Data Controls, and is on by default. Some people read it straight away as satire of AI, and some went further and wrote back on the notice itself.">
     <div class="head">
       <div class="col-text">
         <p class="label">Prototype 2.b</p>
-        <h2 class="t1">Stickers</h2>
+        <h2 class="t1">Improve the Model for Everyone</h2>
       </div>
-      <p class="body">ChatGPT’s “Improve the model for everyone”, reproduced word for word and posted in a stairwell as a CCTV notice, with climbing stairs in place of your data. Some read it as satire straight away. Some wrote back on it.</p>
+      <p class="body">If even the actions we do without thinking — climbing a flight of stairs — were announced as training data, how would people react? I put ChatGPT’s own notice, word for word, in the 2 West stairwell. Some read it as satire. Some wrote back on it.</p>
     </div>
     <div class="shots three">
       <img src="img/p2b-1.jpg" alt="A yellow notice in the stairwell reproducing an updated Terms of Service dialog">
@@ -141,7 +135,7 @@
 
   <!-- ============================================ 09 Prototype 2.c · Pull to Refresh -->
   <section class="step pair" id="p2c"
-    data-notes="Prototype 2.c, Pull to Refresh, the final one. To really teach an AI our gestures I would have had to train a model, and then the meaning would no longer come from design. But the gestures themselves still held me, so I followed one of them back. Pull to refresh was invented for a Twitter app, and today it is everywhere, even though apps update by themselves and we keep pulling because it feels good. Traced back, the gesture is much older. This is a paper phone: seven layers, and each pull reveals an earlier life of the same gesture — the MUJI CD player, the zipper, the slot machine, the window shade, the fire alarm, the scroll, and the hand picking the apple. Every line on it is a quotation from an article, a patent or a court record, not my own sentence. I take a gesture that has already been translated into the digital and bring it back to the physical, and ask what happens if that translation fails.">
+    data-notes="Then I finalised Prototype 2, and narrowed it to one action: pull. It has already been translated into the digital, so I traced it back — to the inventions that used a pull to solve a problem, and to how each of them explains the gesture. Pull to refresh was invented for a Twitter app and is now everywhere, even though apps update by themselves and we keep pulling because it feels good. This is a paper phone: seven layers, and each pull reveals an earlier life of the same gesture — the MUJI CD player, the zipper, the slot machine, the window shade, the fire alarm, the scroll, and the hand picking the apple. Every line on it is a quotation from an article, a patent or a court record, not my own sentence.">
     <div class="head">
       <div class="col-text">
         <p class="label">Prototype 2.c · Final</p>
@@ -157,26 +151,17 @@
 
   <!-- ============================================ 10 Living Archive · Theme Race -->
   <section class="step site-slide" id="archive"
-    data-notes="This is my Living Archive. Everything so far sits on it, week by week. This view is the Theme Race: it runs through the sixteen weeks and the themes overtake each other, so you can see what the semester was actually about. The city and pigeons lead at the start, then unseen actions, then AI. It is the same turn I just described, drawn by the weeks themselves.">
-    <div class="head">
-      <div class="col-text">
-        <p class="label">Living Archive</p>
-        <h2 class="t1">Theme Race</h2>
-      </div>
-      <p class="body">Sixteen weeks, and the themes overtaking each other: the city and pigeons first, then unseen actions, then AI. The semester drawn by itself.</p>
+    data-notes="This is my Living Archive. I want to show how my idea changed across the sixteen weeks. This view is the Theme Race: the themes overtake each other week by week. The city and pigeons lead at the start, then unseen actions, then AI — and pigeons and animals keep coming back. Watching it, you can see the whole semester circling the same thing from different sides, which is how I ended up where I am going next.">
+    <div class="web-bar">
+      <span>kiara-li.github.io/thesis-living-archive</span>
+      <span>Living Archive · Theme Race</span>
     </div>
-    <div class="web">
-      <div class="web-bar">
-        <span>kiara-li.github.io/thesis-living-archive/race</span>
-        <span>Live</span>
-      </div>
-      <div class="web-body" data-site="https://kiara-li.github.io/thesis-living-archive/race/"></div>
-    </div>
+    <div class="web-body" data-site="https://kiara-li.github.io/thesis-living-archive/race/"></div>
   </section>
 
   <!-- ============================================ 11 Thesis 2 · 研究问题与立场 -->
   <section class="step split" id="inquiry"
-    data-notes="My plan for Thesis 2. What I want to investigate: if an interface's language didn't come from how humans interact with physical objects, but was redesigned from an animal's point of view, how would that interface grow? What I want people to notice: how much of the way we interact today has migrated from what we see, what we get, and our habits — and what new directions it could open up when we take it across species. And my position: I believe interaction can do much more than the screen, and our future doesn't only include humans.">
+    data-notes="So, Thesis 2. What I want to investigate: if an interface's language didn't come from how humans interact with physical objects, but was redesigned from an animal's point of view, how would that interface grow? What I want people to notice: how much of the way we interact today has migrated from what we see, what we get, and our habits — and what new directions it could open up when we take it across species. And my position: I believe interaction can do much more than the screen, and our future doesn't only include humans. The form I am after is something like Nintendo Labo: cheap material plus a device you already own, turned into a new possibility.">
     <div class="col-text">
       <p class="label">Thesis 2 · 01</p>
       <h2 class="t1">Inquiry and position</h2>
@@ -184,90 +169,102 @@
     <div class="says">
       <div class="st">
         <p class="label">What I want to investigate</p>
-        <p class="lead">If an interface’s language didn’t come from how humans interact with physical objects, but was redesigned from an animal’s point of view, how would that interface grow?</p>
+        <p class="t2">If an interface’s language didn’t come from how humans interact with physical objects, but was redesigned from an animal’s point of view, how would that interface grow?</p>
       </div>
       <div class="st">
         <p class="label">What I want people to notice</p>
-        <p class="lead">How much of the way we interact today has migrated from what we see, what we get, and our habits — and what new directions it could open up when we take it across species.</p>
+        <p class="t2">How much of the way we interact today has migrated from what we see, what we get, and our habits — and what new directions it could open up when we take it across species.</p>
       </div>
       <div class="st">
         <p class="label">My position</p>
-        <p class="lead">I believe interaction can do much more than the screen, and our future doesn’t only include humans.</p>
+        <p class="t2">I believe interaction can do much more than the screen, and our future doesn’t only include humans.</p>
       </div>
     </div>
+    <figure class="ref left">
+      <img src="img/ref-labo.jpg" alt="A Nintendo Labo cardboard kit with a Joy-Con fitted into it">
+      <figcaption>Nintendo Labo</figcaption>
+    </figure>
   </section>
 
   <!-- ============================================ 12 Thesis 2 · 做什么、测什么 -->
   <section class="step split" id="make"
-    data-notes="What I plan to make and test. Using the phone people already have, and its gyroscope and other built-in sensors, I'll build an extension: a device shaped around an animal's body and habits, with an interaction design made for them. Cheap, recyclable materials. Visitors at a science museum can try it, put it together themselves, attach their own phone, and take it home for their pets to actually use. People can also try it the way an animal would. I'll test it with my friends' dogs, cats and parrots, and with people trying the animal version. The reference is Nintendo Labo.">
+    data-notes="What I plan to make and test. Using the phone people already have, and its gyroscope and other built-in sensors, I'll build an extension: a device shaped around an animal's body and habits, with an interaction design made for them. Cheap, recyclable material. Visitors at a science museum can try it, put it together themselves, attach their own phone, and take it home for their pets to actually use. People can also try it the way an animal would. I'll test it with my friends' dogs, cats and parrots, and with people trying the animal version. There is research where parrots play tablet games made for human fingers; what I want is the other direction — a parrot grips hard with its feet, so the interaction should start from the foot.">
     <div class="col-text">
       <p class="label">Thesis 2 · 02</p>
-      <h2 class="t1">What I’ll make and test</h2>
+      <h2 class="t1">What I plan to make and test</h2>
     </div>
     <div class="says">
       <div class="st">
         <p class="label">What I’ll make</p>
-        <p class="lead">Using the phone people already have, and its gyroscope and other built-in sensors, I’ll build an extension: a device shaped around an animal’s body and habits, with an interaction design made for them.</p>
+        <p class="t2">Using the phone people already have, and its gyroscope and other built-in sensors, an extension: a device shaped around an animal’s body and habits, with an interaction design made for them.</p>
       </div>
       <div class="st">
         <p class="label">Who it’s for and how they’ll find it</p>
-        <p class="lead">Visitors at a science museum can try it, put it together themselves, attach their own phone, and take it home for their pets to actually use. People can also try it the way an animal would.</p>
+        <p class="t2">A table at a science museum: try it, build it, attach your own phone, take it home for your pet to actually use. People can also try it the way an animal would.</p>
       </div>
       <div class="st">
         <p class="label">How I’ll test it</p>
-        <p class="lead">With my friends’ dogs, cats and parrots, and with people trying the animal version.</p>
+        <p class="t2">With my friends’ dogs, cats and parrots, and with people trying the animal version.</p>
       </div>
     </div>
+    <figure class="ref left">
+      <img src="img/ref-parrot.jpg" alt="A parrot tapping a tablet screen in the Kleinberger touchscreen study">
+      <figcaption>Parrot study</figcaption>
+    </figure>
   </section>
 
   <!-- ============================================ 13 Thesis 2 · 春季时间线 -->
   <section class="step timeline-slide" id="spring"
-    data-notes="My spring. The first thing I'll do, the week of January 5th: get to know the phone's gyroscope and other sensors inside out, and make something that actually moves, the way Nintendo Labo does — a paper box plus a phone, testing what the built-in sensors can still detect through paper. From the start of the term, making, testing and revising run at the same time, while I read research on animals' senses and perception. Because this leans toward product design, I'll follow a product design workflow: user feedback research and continuous iteration. Thesis Exchange on February 12th, the final draft on March 12th, the guest crit on April 16th, and the Thesis Fair on April 23rd.">
+    data-notes="And my spring. The first thing I'll do, the week of January 5th, is a cardboard and phone test: what can the gyroscope, the accelerometer, the camera and the mic still pick up through paper? Then I film friends' pets and note each species' body actions, and reach out to Harpreet Sareen at Parsons, who worked on TamagoPhone. At the kickoff I show the sensor test and pick two or three species. First animal prototype in early February, tested with a friend's pet, shared at Thesis Exchange. Then a second species, the human version where people use the animal gestures, and the take-home cardboard kit. Early March is the visual system and the layout of the museum table, then the dry submission, then the catalog. April is the final reviews and the Thesis Fair: a table with mechanisms to play with and kits to take home.">
     <div class="head">
       <div class="col-text">
         <p class="label">Thesis 2 · 03</p>
-        <h2 class="t1">Spring 2027</h2>
+        <h2 class="t1">Spring schedule</h2>
       </div>
     </div>
     <div class="timeline">
       <div class="tl first">
         <span class="when">Week of Jan 5</span>
-        <p class="what">First thing: the sensors</p>
-        <p class="how">Get to know the phone’s gyroscope and other sensors inside out, and make something that actually moves. A paper box and a phone: what can the sensors still read through paper?</p>
+        <p class="what">First thing: cardboard + phone</p>
+        <p class="how">What can the phone still pick up through paper?</p>
+        <p class="parts">gyroscope<br>accelerometer<br>camera<br>mic</p>
       </div>
       <div class="tl">
-        <span class="when">Jan 22 → Apr</span>
-        <p class="what">Make, test, revise</p>
-        <p class="how">All three at the same time, while reading research on animals’ senses and perception. A product design workflow: user feedback and continuous iteration.</p>
+        <span class="when">Jan 12 – 21</span>
+        <p class="what">Pets and people</p>
+        <p class="how">Film friends’ dogs, cats and parrots; note each species’ body actions. Reach out to Harpreet Sareen.</p>
       </div>
       <div class="tl">
-        <span class="when">Feb 12</span>
-        <p class="what">Thesis Exchange</p>
+        <span class="when">Jan 22</span>
+        <p class="what">Kickoff</p>
+        <p class="how">Show the sensor test; pick two or three species.</p>
       </div>
       <div class="tl">
-        <span class="when">Mar 12</span>
-        <p class="what">Final draft</p>
-        <p class="how">Pre-submission.</p>
+        <span class="when">Feb 5 – 12</span>
+        <p class="what">First animal prototype</p>
+        <p class="how">Cardboard and phone, for one species, tested with a friend’s pet. Thesis Exchange on the 12th.</p>
       </div>
       <div class="tl">
-        <span class="when">Apr 16</span>
-        <p class="what">Guest crit</p>
+        <span class="when">Feb 19 – Mar 5</span>
+        <p class="what">Second species, human version, take-home kit</p>
+        <p class="how">Then the visual system and the layout of the museum table.</p>
       </div>
       <div class="tl">
-        <span class="when">Apr 23</span>
-        <p class="what">Thesis Fair</p>
-        <p class="how">Share it.</p>
+        <span class="when">Mar 12 – 26</span>
+        <p class="what">Dry submission, then the catalog</p>
+        <p class="how">Fix what the dry run shows; document everything.</p>
+      </div>
+      <div class="tl">
+        <span class="when">Apr 16 – 23</span>
+        <p class="what">Final reviews, Thesis Fair</p>
+        <p class="how">The table: mechanisms to play with, kits to take home.</p>
       </div>
     </div>
-    <figure class="ref">
-      <img src="img/labo.jpg" alt="A Nintendo Labo cardboard kit with a Joy-Con fitted into it">
-      <figcaption>Reference · Nintendo Labo</figcaption>
-    </figure>
   </section>
 
 </main>
 
 <div id="notes"></div>
-<script src="deck.js"></script>
+<script src="deck.js?v=2"></script>
 </body>
 </html>

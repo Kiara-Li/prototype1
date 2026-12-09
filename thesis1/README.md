@@ -1,34 +1,49 @@
-# Thesis 1 期末演示 · 第一部分（Look Up）
+# Thesis 1 Final Presentation
 
 本地：`http://localhost:8765/thesis1/`（根目录起 `python3 -m http.server 8765`）
 线上：`https://kiara-li.github.io/prototype1/thesis1/`
 
 操作：`←` `→` / 空格 / 滚轮翻页 · `F` 全屏 · `N` 讲稿（只有讲的人看得见，投影上也会显示，所以上台前先确认是不是关着的）
-地址后面加 `#field` `#book` `#survey` `#prototype1` `#feather` 可以直接跳到某一屏。
+地址后面加 `#field` `#book` `#cards` `#p2c` `#spring` 等可以直接跳到某一屏（id 见下表）。
 
-## 这一部分的六屏
+## 字号只有三种
+
+改的时候守住这条，别加第四种：
+
+| | class | 用在哪 |
+|---|---|---|
+| A | `.t1` | 标题，一屏一个 |
+| B | `.t2` | 一句话（Thesis 2 那两屏的陈述） |
+| C | `.body` | 正文、图注、mono 小标签、时间线 |
+
+要做区别就改**字重**（300 / 500）、改**字体**（sans / Everett Mono）、改**灰度**（白 / `--mut` 灰），不要改字号。
+图片里本来就排好的字不算在内。
+
+## 十四屏
 
 | # | id | 标签 | 标题 | 图 |
 |---|----|------|------|----|
-| 0 | `cover` | — | Look Up | — |
-| 1 | `field` | Research | Field Research | 作品集 p1 右上：四个高度的鸽子 + 街道设施图纸 |
-| 2 | `book` | Outcome 01 | 256 Book | 作品集 p1 中下：四个书的跨页 |
-| 3 | `survey` | Research | Line-Drawing Survey | 作品集 p1 右侧：TRACE 问卷 |
-| 4 | `prototype1` | Outcome 02 | Prototype 1 | 作品集 p2 左侧：手势照片 + 01–05 五个页面 |
-| 5 | `feather` | Distribution | Paper Feather | 折纸原图（`look-up/assets/fold`）+ 四张街上的照片（原图） |
+| 0 | `cover` | — | Thesis 1 Final Presentation | — |
+| 1 | `field` | Research for the 256 Book | Field Research | 作品集 p1 右上：四个高度的鸽子 + 街道设施图纸 |
+| 2 | `book` | — | 256 Book | 作品集 p1 中下：四个书的跨页 |
+| 3 | `survey` | — | Line-Drawing Survey | 作品集 p1 右侧：TRACE 问卷 |
+| 4 | `prototype1` | — | Prototype 1 | 作品集 p2 左侧：手势照片 + 01–05 五个页面 |
+| 5 | `feather` | — | Paper Feather | 折纸原图（`look-up/assets/fold`）+ 四张街上的照片（原图） |
 | 6 | `cards` | Toward Prototype 2 | A Card Game | 你发的两张卡牌游戏照片 |
-| 7 | `p2a` | Prototype 2.a | NOTICE | YouTube `_AqPwxEZxcc`，静音自动循环 |
-| 8 | `p2b` | Prototype 2.b | Stickers | Living Archive 的 p2b-show 三张原图 |
-| 9 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 左 YouTube `lSMZauD6GKk`，右你发的七层那张图 |
+| 7 | `p2a` | Prototype 2.a | NOTICE | 左文右视频，YouTube `_AqPwxEZxcc`，静音自动循环 |
+| 8 | `p2b` | Prototype 2.b | Improve the Model for Everyone | Living Archive 的 p2b-show 三张原图 |
+| 9 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 左 YouTube `lSMZauD6GKk`，右七层那张图 |
+| 10 | `archive` | — | Theme Race | 直接把 `/thesis-living-archive/race/` 开在页面里，几乎铺满整屏 |
+| 11 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 + 左下角 Nintendo Labo |
+| 12 | `make` | Thesis 2 · 02 | What I plan to make and test | 三句话 + 左下角鹦鹉研究 |
+| 13 | `spring` | Thesis 2 · 03 | Spring schedule | 七个节点的时间线，第一个是一月的传感器测试 |
 
-| 10 | `archive` | Living Archive | Theme Race | 直接把 `/thesis-living-archive/race/` 开在页面里（活的，会自己跑） |
-| 11 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 |
-| 12 | `make` | Thesis 2 · 02 | What I'll make and test | 三句话 |
-| 13 | `spring` | Thesis 2 · 03 | Spring 2027 | 六个节点的时间线 + 右下角 Labo 参考图 |
+Thesis 2 三屏的标题直接用老师作业里的说法（inquiry and position / what you plan to make and test / your spring schedule）。
+`p2b` 原来叫 Stickers，现在用你贴出去的那块告示自己的标题当项目名——想换随时告诉我。
 
 视频和 Theme Race 都只有在当前这一屏才会加载，翻走就卸掉，所以每次翻到都是从头开始（视频静音自动播，race 从 W01 重新跑）。**这三样都要联网**，教室 wifi 不稳的话先在课前把页面打开放一遍。
 
-Theme Race 是真的把那一页开在 deck 里（它给的是 96 × 52 单位的窗口再整体缩到 0.6，所以排版和你自己打开时一样，整页都在）。
+Theme Race 是真的把那一页开在 deck 里，占掉几乎整屏，网站按投影的尺寸自己排版，上面只留一行地址说明这是你的站。
 
 ## 讲稿（页面里按 N 也能看到）
 
@@ -46,15 +61,18 @@ Theme Race 是真的把那一页开在 deck 里（它给的是 96 × 52 单位�
 
 **7 · Prototype 2.a · NOTICE** — 让公司拿我们分享的东西训练 AI 的那个开关，埋在好几层设置里，没人会直接告诉你。NOTICE 是一个 Chrome 插件，你浏览时它去读这个网站公开的数据政策；网站只要说了可能把你的数据用于 AI 训练，页面上立刻出现一块黄色警告牌，点一下就跳到公司自己写这句话的那一页。想法来自实体空间：CCTV 的告示是法律要求必须明显的。我想把那种明显搬到屏幕上。
 
-**8 · Prototype 2.b · Stickers** — 这个才是对那个问题的直接回答：如果那些靠肌肉记忆、想都不想就做的动作，比如爬楼梯，被明确宣布要拿去训练 AI，人会怎么反应？我把 ChatGPT 的 "Improve the model for everyone" 这个设置连同它的界面一字不差地复制下来，做成 CCTV 告示贴在 2 West 二楼的楼梯间。在 ChatGPT 里这个选项在 Settings → Data Controls，默认是开的。我看到的是：有人很快读成一种对 AI 的讽刺，还有人直接在告示上写了回应。
+**8 · Prototype 2.b · Improve the Model for Everyone** — 这个才是对那个问题的直接回答：如果那些靠肌肉记忆、想都不想就做的动作，比如爬楼梯，被明确宣布要拿去训练 AI，人会怎么反应？我把 ChatGPT 的 "Improve the model for everyone" 这个设置连同它的界面一字不差地复制下来，做成 CCTV 告示贴在 2 West 二楼的楼梯间。在 ChatGPT 里这个选项在 Settings → Data Controls，默认是开的。我看到的是：有人很快读成一种对 AI 的讽刺，还有人直接在告示上写了回应。
 
 **9 · Prototype 2.c · Pull to Refresh** — 要真的教 AI 我们的手势，我就得去训练一个模型，那时意义就不再来自设计了。但这些手势本身还是抓着我，所以我顺着其中一个往回走。Pull to refresh 是为一个 Twitter 客户端发明的，今天到处都是，哪怕 app 自己就会更新，我们还是拉，因为拉着舒服。往回追，这个动作要老得多。这是一台纸做的手机，七层，每拉一次露出这个动作更早的一次生命——MUJI 的 CD 机、拉链、老虎机、卷帘、火警拉闸、卷轴、摘苹果的那只手。上面每一句都是文章、专利或判决书里的原文，没有一句是我自己写的。我把一个已经被翻译进数字世界的动作带回实体，然后问：如果这个翻译失败了会怎样。
 
 ## Thesis 2 三页的来源
 
 文字是你给的定稿，一个字没改（第 1 页三句含 Q13 的 position，第 2 页三句含测试那句）。
-时间线上的日期：1/22 开课、2/12 Thesis Exchange、3/12 终稿、4/16 客座终评、4/23 Thesis Fair；
-一月第一件事标成白色的那根刻度（Week of Jan 5）。
+时间线按你 Living Archive 上那张 Spring 2027 Schedule 表细分成七个节点：
+Week of Jan 5（纸板 + 手机传感器测试，下面用 mono 列了 gyroscope / accelerometer / camera / mic）、
+Jan 12–21（拍朋友的宠物、联系 Harpreet Sareen）、Jan 22 Kickoff、Feb 5–12（第一个动物原型 + Thesis Exchange）、
+Feb 19–Mar 5（第二个物种、人的版本、带回家的纸板套件、视觉系统）、Mar 12–26（dry submission + catalog）、
+Apr 16–23（终评 + Thesis Fair）。老师定死的日子和你自己的计划写在一起，第一根刻度是白的。
 
 ## 还没做的
 
@@ -66,6 +84,7 @@ Living Archive 本身的更新（Thesis 2 Proposal 拆成 Q1–Q15 的 node、Sc
 - `img/fold-1…5.png`：`look-up/assets/fold/` 的 step1 / 2 / 4 / 6 / 12。
 - `img/feather-city-1…4.jpg`：`桌面/final lookup/yaosilei/` 的 IMG_7831、7869、7865、7855 原图（作品集里那四张是它们的裁切版）。
 - `img/cards-1.jpg` `img/cards-2.jpg` `img/p2c-objects.jpg`：你在对话里发的三张（1466×1100、1464×1084、1326×1806）。如果有更大的原图，换掉会更锐。
+- `img/ref-labo.jpg` `img/ref-parrot.jpg`：Living Archive Q4 参考里的 `t2-refs/5-labo`、`t2-refs/4-parrot`，缩到 1200 宽。
 - `img/p2b-1…3.jpg`：Living Archive 的 `assets/img/p2b-show/full/` 里 img-6160、6151、6164，原图 2800×1867，缩到 1800 宽。
 
 ## 字体

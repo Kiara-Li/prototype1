@@ -1,45 +1,47 @@
-/* Thesis 1 · 期末演示（第一部分：Look Up）
+/* Thesis 1 · Final Presentation
    黑底白字，排版跟作品集那两页一致：
-   Neue Haas Grotesk（正文 45 Light / 标题 65 Medium，斜体用在小标题）
-   TWK Everett Mono Thin 只用在最小的标签上。
-   网格单位 --u = 画面宽 / 96，整页按 16:9 缩放，所以投影和笔记本上一模一样。
-   字号只有四种：.t1 标题 · .t2 小标题 · .body 正文 · .cap 图注。 */
+   Neue Haas Grotesk（正文 45 Light / 标题 65 Medium）+ TWK Everett Mono Thin（只用在小标签）。
+   网格单位 --u = 画面宽 / 96，整页按 16:9 缩放，投影和笔记本上一模一样。
+
+   字号只有三种，别再加第四种：
+     A  .t1    标题（一屏一个）
+     B  .t2    一句话（Thesis 2 那几屏的陈述）
+     C  .body  正文、图注、mono 小标签、时间线
+   想做区别就改字重、改字体（mono）、改灰度，不要改字号。 */
 
 @font-face { font-family: "TWK Everett Mono"; font-weight: 100;
   src: url("../fonts/TWKEverettMono-Thin.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "TWK Everett Mono"; font-weight: 300;
-  src: url("../fonts/TWKEverettMono-Light.woff2") format("woff2"); font-display: swap; }
 
 :root {
   --u: min(calc(100vw / 96), calc(100vh / 54));
   --bg: #000; --ink: #fff; --mut: #8c8c8c; --line: #3a3a3a;
-  /* 作品集用的 Neue Haas Grotesk：本机装了就用，没装就退回 Helvetica Neue（同一个来源，形状最接近） */
+  /* 作品集用的 Neue Haas Grotesk：本机装了就用，没装就退回 Helvetica Neue（同源，形状最接近） */
   --sans: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "NHaasGroteskDSPro",
           "Neue Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "TWK Everett Mono", "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.3, 0, .2, 1);
   --m: calc(var(--u) * 5.5);      /* 左右边距 */
   --gut: calc(var(--u) * 1.6);    /* 栏间距 */
-  --t1: calc(var(--u) * 3.1);
-  --t2: calc(var(--u) * 1.75);
-  --body: calc(var(--u) * 1.18);
-  --cap: calc(var(--u) * 0.92);
+  --t1: calc(var(--u) * 3.1);     /* A */
+  --t2: calc(var(--u) * 1.6);     /* B */
+  --body: calc(var(--u) * 1.15);  /* C */
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
   font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
 
-/* ---- 四种字 */
-.t1, .t2 { margin: 0; font-weight: 500; text-wrap: balance; }
-.t1 { font-size: var(--t1); line-height: 1.04; letter-spacing: -0.025em; }
-.t2 { font-size: var(--t2); line-height: 1.12; letter-spacing: -0.015em; font-style: italic; }
-.body { margin: 0; font-size: var(--body); line-height: 1.38; letter-spacing: -0.005em; max-width: 34ch; }
+/* ---- 三种字 */
+.t1 { margin: 0; font-weight: 500; font-size: var(--t1); line-height: 1.04;
+  letter-spacing: -0.025em; text-wrap: balance; }
+.t2 { margin: 0; font-weight: 300; font-size: var(--t2); line-height: 1.24;
+  letter-spacing: -0.012em; max-width: 42ch; }
+.body { margin: 0; font-weight: 300; font-size: var(--body); line-height: 1.4;
+  letter-spacing: -0.004em; max-width: 36ch; }
 .body + .body { margin-top: calc(var(--u) * 1.1); }
-.cap { margin: 0; font-size: var(--cap); line-height: 1.32; color: var(--mut); }
-.label { font-family: var(--mono); font-weight: 100; font-size: var(--cap);
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--mut); }
+.mut { color: var(--mut); }
+.label { display: block; font-family: var(--mono); font-weight: 100; font-size: var(--body);
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--mut); }
 
 /* ---- 每一屏 */
 #deck { position: fixed; inset: 0; }
@@ -53,8 +55,8 @@ a { color: inherit; text-decoration: none; }
 .step.before { transform: translateY(calc(var(--u) * -0.9)); }
 
 .col-text { align-self: center; }
-.col-text .label { display: block; margin-bottom: calc(var(--u) * 0.9); }
-.col-text .t1 + .body { margin-top: calc(var(--u) * 1.7); }
+.col-text .label { margin-bottom: calc(var(--u) * 0.9); }
+.col-text .t1 + .body, .col-text .t1 + .t2 { margin-top: calc(var(--u) * 1.7); }
 
 /* 左边文字 4 栏 / 右边图 8 栏 */
 .split .col-text { grid-column: 1 / 5; }
@@ -65,16 +67,21 @@ a { color: inherit; text-decoration: none; }
 /* 图再高也不会超出一屏：54u 高，上下各留 4.5u */
 .fig img { width: auto; max-width: 100%; max-height: calc(var(--u) * 44); height: auto; }
 
+/* 并排的两张、三张 */
+.fig.two, .fig.three { display: grid; column-gap: var(--gut); align-items: center; }
+.fig.two { grid-template-columns: 1.15fr 1fr; }
+.fig.three { grid-template-columns: repeat(3, 1fr); }
+.fig.two img, .fig.three img { width: 100%; max-width: none; height: auto; }
+
 /* ---- 封面 */
-.cover { align-content: end; }
-.cover .huge { grid-column: 1 / 9; margin: 0; font-weight: 500;
-  font-size: calc(var(--u) * 11); line-height: 0.86; letter-spacing: -0.045em; }
-.cover .who { grid-column: 1 / 13; display: flex; justify-content: space-between; align-items: baseline;
-  margin-top: calc(var(--u) * 3); padding-top: calc(var(--u) * 1); border-top: 1px solid var(--line); }
-.cover .label.top { grid-column: 1 / 13; margin-bottom: calc(var(--u) * 1.4); }
+.cover { align-content: center; }
+.cover > * { grid-column: 1 / 9; }
+.cover .label { margin-bottom: calc(var(--u) * 1.6); }
+.cover .when { margin-top: calc(var(--u) * 2.6); }
 
 /* ---- 羽毛那一屏：上面一排折纸，下面四张街上的照片 */
 .step.feather { display: flex; flex-direction: column; justify-content: center;
+  align-items: stretch;
   gap: calc(var(--u) * 2.4); }
 .feather .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gut); align-items: center; }
@@ -86,83 +93,75 @@ a { color: inherit; text-decoration: none; }
 .shots.three { grid-template-columns: repeat(3, 1fr); }
 .shots img { width: 100%; max-width: none; aspect-ratio: 4 / 3; object-fit: cover; }
 
-/* ---- 并排的两张、三张图 */
-.fig.two, .fig.three { display: grid; column-gap: var(--gut); align-items: center; }
-.fig.two { grid-template-columns: 1fr 1fr; }
-.fig.three { grid-template-columns: repeat(3, 1fr); }
-.fig.two img, .fig.three img { width: 100%; max-width: none; height: auto; }
-
-/* ---- 视频：上面一行标题，下面一个大视频。只有当前这一屏才会加载、播放 */
-.frame { position: relative; aspect-ratio: 16 / 9; background: #0d0d0d; margin: 0 auto;
-  height: calc(var(--u) * 34); width: auto; max-width: 100%; }
+/* ---- 视频：和图片一样，左文右图，只有当前这一屏才会加载、播放 */
+.frame { position: relative; aspect-ratio: 16 / 9; background: #0d0d0d;
+  width: 100%; max-height: calc(var(--u) * 44); }
 .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.split .frame { grid-column: 5 / 13; }
+.split.wide .frame { grid-column: 4 / 13; }
 
-.step.video-slide, .step.pair { display: flex; flex-direction: column; justify-content: center;
+/* 2.c：左边视频，右边七层的那张图 */
+.step.pair { display: flex; flex-direction: column; justify-content: center;
+  align-items: stretch;
   gap: calc(var(--u) * 2.4); }
 .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gut); align-items: end; }
 .head .col-text { grid-column: 1 / 6; }
-.head .body { grid-column: 7 / 13; max-width: 50ch; }
-.step.video-slide .frame { height: calc(var(--u) * 36); }
-
-/* 2.c：左边视频，右边七层的那张图 */
+.head .body { grid-column: 7 / 13; max-width: 52ch; }
 .duo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gut); align-items: center; }
-.duo .frame { grid-column: 1 / 9; width: 100%; height: auto; }
+.duo .frame { grid-column: 1 / 9; }
 .duo .tall { grid-column: 9 / 13; margin: 0; }
 .duo .tall img { width: 100%; height: auto; max-height: calc(var(--u) * 33); object-fit: contain; }
 
-/* ---- Living Archive：真的把网站开在页面里 */
-.step.site-slide { display: flex; flex-direction: column; justify-content: center;
-  gap: calc(var(--u) * 2.2); }
-/* 嵌进来的网站给它一个真正的窗口大小（96 × 56 单位，和一台笔记本差不多），
-   再整体缩到 0.6，这样整页都在，排版也和她自己打开时一样 */
-.web { width: calc(var(--u) * 57.6); max-width: 100%; margin: 0 auto; border: 1px solid var(--line); }
-.web-bar { display: flex; justify-content: space-between; align-items: center;
-  padding: calc(var(--u) * 0.6) calc(var(--u) * 0.9); border-bottom: 1px solid var(--line);
-  font-family: var(--mono); font-weight: 100; font-size: var(--cap);
+/* ---- Living Archive：把网站开在页面里，尽量大
+   几乎铺满整屏，网站按投影的尺寸自己排版，上面留一行地址说明这是我的站 */
+.step.site-slide { display: flex; flex-direction: column; justify-content: flex-start;
+  align-items: stretch; gap: calc(var(--u) * 1.2);
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 2.6) calc(var(--u) * 1.6); }
+.web-bar { display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--mono); font-weight: 100; font-size: var(--body);
   letter-spacing: 0.06em; color: var(--mut); }
-.web-body { position: relative; height: calc(var(--u) * 31.2); overflow: hidden; background: #000; }
-.web-body iframe { position: absolute; top: 0; left: 0; border: 0;
-  width: calc(var(--u) * 96); height: calc(var(--u) * 52);
-  transform: scale(0.6); transform-origin: 0 0; }
+.web-body { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; }
+.web-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ---- Thesis 2：三句话，一句一块 */
-.lead { margin: 0; font-size: calc(var(--u) * 1.45); line-height: 1.26;
-  letter-spacing: -0.012em; max-width: 44ch; }
 .says { grid-column: 5 / 13; display: flex; flex-direction: column; gap: calc(var(--u) * 2.4); }
+.says .st .label { margin-bottom: calc(var(--u) * 0.7); }
 /* 标题跟第一句对齐，不要吊在中间 */
 .col-text:has(+ .says) { align-self: start; margin-top: calc(var(--u) * 2.1); }
-.says .st .label { display: block; margin-bottom: calc(var(--u) * 0.7); }
-.split .says ~ * { grid-column: 1 / 5; }
 
-/* ---- 春季时间线 */
+/* ---- 春季时间线：一条线，七个点，第一个是一月要做的事 */
 .step.timeline-slide { display: flex; flex-direction: column; justify-content: center;
-  gap: calc(var(--u) * 4); }
-.timeline { display: grid; grid-template-columns: 1.6fr 1.6fr 1fr 1.4fr 1fr 1.3fr;
-  column-gap: var(--gut); border-top: 1px solid var(--line); }
+  align-items: stretch;
+  gap: calc(var(--u) * 3.4); }
+.timeline { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr 1.3fr 1.3fr 1.1fr 1.3fr;
+  column-gap: var(--gut); border-top: 1px solid var(--line); align-items: start; }
 .tl { position: relative; padding-top: calc(var(--u) * 1.5); }
 .tl::before { content: ''; position: absolute; left: 0; top: 0; width: 1px;
   height: calc(var(--u) * 0.8); background: var(--line); }
-.tl.first::before { width: 2px; height: calc(var(--u) * 1.2); background: var(--ink); }
-.tl .when { display: block; font-family: var(--mono); font-weight: 100; font-size: var(--cap);
-  letter-spacing: 0.14em; color: var(--mut); }
+.tl.first::before { width: 2px; height: calc(var(--u) * 1.3); background: var(--ink); }
+.tl .when { display: block; font-family: var(--mono); font-weight: 100; font-size: var(--body);
+  letter-spacing: 0.1em; color: var(--mut); }
 .tl.first .when { color: var(--ink); }
-.tl .what { margin: calc(var(--u) * 0.5) 0 0; font-size: calc(var(--u) * 1.25);
-  line-height: 1.14; letter-spacing: -0.015em; font-weight: 500; }
-.tl .how { margin: calc(var(--u) * 0.9) 0 0; font-size: var(--cap); line-height: 1.36;
-  color: var(--mut); }
+.tl .what { margin: calc(var(--u) * 0.6) 0 0; font-size: var(--body); line-height: 1.22;
+  font-weight: 500; }
+.tl .how { margin: calc(var(--u) * 0.7) 0 0; font-size: var(--body); line-height: 1.34;
+  font-weight: 300; color: var(--mut); }
+.tl .parts { margin: calc(var(--u) * 0.7) 0 0; font-family: var(--mono); font-weight: 100;
+  font-size: var(--body); line-height: 1.5; letter-spacing: 0.04em; color: var(--ink); }
 
 /* 角落里的参考图 */
-.ref { position: absolute; right: var(--m); bottom: calc(var(--u) * 3); margin: 0;
-  width: calc(var(--u) * 15); }
+.ref { position: absolute; right: var(--m); bottom: calc(var(--u) * 3.6); margin: 0;
+  width: calc(var(--u) * 18); }
+.ref.left { right: auto; left: var(--m); }
 .ref img { width: 100%; height: auto; }
 .ref figcaption { margin-top: calc(var(--u) * 0.6); font-family: var(--mono); font-weight: 100;
-  font-size: var(--cap); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); }
+  font-size: var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mut); }
 
 /* ---- 讲稿（按 N 打开，只给自己看） */
 #notes { position: fixed; left: var(--m); right: var(--m); bottom: calc(var(--u) * 1.4);
-  font-family: var(--mono); font-weight: 300; font-size: var(--cap); line-height: 1.5;
+  font-family: var(--mono); font-weight: 100; font-size: var(--body); line-height: 1.5;
   color: #d8d8d8; background: #141414; border: 1px solid var(--line);
   padding: calc(var(--u) * 1) calc(var(--u) * 1.2); white-space: pre-wrap; display: none; z-index: 9; }
 body.notes #notes { display: block; }
@@ -175,17 +174,14 @@ body.notes #notes { display: block; }
   .step { position: static; display: block; opacity: 1; visibility: visible; transform: none;
     padding: calc(var(--u) * 5) var(--m); }
   .fig { margin-top: calc(var(--u) * 2.5); }
-  .cover .huge { font-size: calc(var(--u) * 9); }
   .folds { grid-template-columns: repeat(3, 1fr); row-gap: var(--gut); }
   .shots { grid-template-columns: repeat(2, 1fr); row-gap: var(--gut); }
   .fig.two, .fig.three { grid-template-columns: 1fr; row-gap: var(--gut); }
   .head, .duo, .says { display: block; }
   .says .st + .st { margin-top: calc(var(--u) * 2.4); }
+  .frame { margin-top: calc(var(--u) * 2.5); }
+  .duo .tall { margin-top: var(--gut); }
+  .web-body { height: calc(var(--u) * 34); margin-top: calc(var(--u) * 2); flex: none; }
   .timeline { grid-template-columns: 1fr; row-gap: calc(var(--u) * 2); }
   .ref { position: static; width: 60%; margin-top: calc(var(--u) * 3); }
-  .head .body { margin-top: calc(var(--u) * 1.7); }
-  .frame { height: auto; width: 100%; margin-top: calc(var(--u) * 2.5); }
-  .web { width: 100%; margin-top: calc(var(--u) * 2.5); }
-  .web-body { height: calc(var(--u) * 34); }
-  .duo .tall { margin-top: var(--gut); }
 }
