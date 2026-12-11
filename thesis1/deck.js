@@ -52,6 +52,10 @@
         w.innerHTML = '';
       }
     });
+    // 2.c 那个 YouTube：黑布背面铺的是视频自己的那一帧静图，所以等它加载的时候
+    // 看到的是画面不是一块黑；开场那几秒 YouTube 会亮频道名，也一起盖住了。
+    // 试过提前一屏预加载 + postMessage 倒回第 0 秒，结果播放器会停在暂停状态
+    // 把片名弹出来，比黑屏还难看，所以没要。
     $$('.frame[data-yt]').forEach((f) => {
       const here = on && on.contains(f);
       if (here && !f.firstElementChild) {
@@ -61,10 +65,9 @@
         f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}"`
                     + ` allow="autoplay; encrypted-media" allowfullscreen title="Demo video"></iframe>`
                     + '<div class="veil"></div>';
-        // 开场那几秒 YouTube 会亮频道名，等它播起来再把黑布揭开
         f.classList.remove('ready');
         clearTimeout(f._veil);
-        f._veil = setTimeout(() => f.classList.add('ready'), 2200);
+        f._veil = setTimeout(() => f.classList.add('ready'), 2600);
       } else if (!here && f.firstElementChild) {
         clearTimeout(f._veil);
         f.classList.remove('ready');

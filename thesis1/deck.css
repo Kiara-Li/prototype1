@@ -153,6 +153,8 @@ img { display: block; max-width: 100%; }
 .frame .veil { position: absolute; inset: 0; background: #000; z-index: 2;
   transition: opacity 600ms linear; }
 .frame.ready .veil { opacity: 0; }
+/* 黑布背面铺视频自己的那一帧：加载的时候看到的是画面，不是一块黑 */
+#p2c .veil { background: #000 url(img/p2c-poster.jpg) center / contain no-repeat; }
 .split .frame { grid-column: 5 / 13; }
 .split.wide .frame { grid-column: 4 / 13; }
 
