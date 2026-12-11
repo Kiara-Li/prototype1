@@ -22,6 +22,7 @@
   --ease: cubic-bezier(.3, 0, .2, 1);
   --m: calc(var(--u) * 5.5);      /* 左右边距 */
   --gut: calc(var(--u) * 1.6);    /* 栏间距 */
+  --t0: calc(var(--u) * 9.3);     /* 只给封面 */
   --t1: calc(var(--u) * 3.1);     /* A */
   --t2: calc(var(--u) * 1.6);     /* B */
   --body: calc(var(--u) * 1.15);  /* C */
@@ -73,11 +74,28 @@ img { display: block; max-width: 100%; }
 .fig.three { grid-template-columns: repeat(3, 1fr); }
 .fig.two img, .fig.three img { width: 100%; max-width: none; height: auto; }
 
-/* ---- 封面 */
+/* ---- 封面：整份 deck 只有这一屏用展示字号，内容页还是三种 */
 .cover { align-content: center; }
-.cover > * { grid-column: 1 / 9; }
-.cover .label { margin-bottom: calc(var(--u) * 1.6); }
-.cover .when { margin-top: calc(var(--u) * 2.6); }
+.cover > * { grid-column: 1 / 12; }
+.cover .label { margin-bottom: calc(var(--u) * 2.4); }
+.cover .t0 { margin: 0; font-weight: 500; font-size: var(--t0); line-height: 0.92;
+  letter-spacing: -0.035em; }
+.cover .t0 em { font-style: normal; color: var(--mut); }
+
+/* ---- 标题压在左上角，图占满剩下的整屏 */
+.step.billboard { display: flex; flex-direction: column; align-items: stretch;
+  justify-content: flex-start; gap: calc(var(--u) * 2.2); }
+.billboard .col-text { align-self: start; }
+.billboard .fig { flex: 1; min-height: 0; display: flex;
+  align-items: center; justify-content: center; }
+.billboard .fig img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+
+/* 书的内页：两层图交替淡入，看着就是一页页在翻 */
+.flip { position: relative; flex: 1; min-height: 0; width: 100%; }
+.flip img { position: absolute; inset: 0; margin: auto;
+  width: auto; height: auto; max-width: 100%; max-height: 100%;
+  opacity: 0; transition: opacity 240ms linear; }
+.flip img.on { opacity: 1; }
 
 /* ---- 羽毛那一屏：上面一排折纸，下面四张街上的照片 */
 .step.feather { display: flex; flex-direction: column; justify-content: center;
@@ -183,5 +201,8 @@ body.notes #notes { display: block; }
   .duo .tall { margin-top: var(--gut); }
   .web-body { height: calc(var(--u) * 34); margin-top: calc(var(--u) * 2); flex: none; }
   .timeline { grid-template-columns: 1fr; row-gap: calc(var(--u) * 2); }
+  .cover .t0 { font-size: calc(var(--u) * 5.2); }
+  .step.billboard { display: block; }
+  .flip { height: calc(var(--u) * 24); margin-top: calc(var(--u) * 2.5); }
   .ref { position: static; width: 60%; margin-top: calc(var(--u) * 3); }
 }

@@ -23,17 +23,17 @@
 
 | # | id | 标签 | 标题 | 图 |
 |---|----|------|------|----|
-| 0 | `cover` | — | Thesis 1 Final Presentation | — |
-| 1 | `field` | Research for the 256 Book | Field Research | 作品集 p1 右上：四个高度的鸽子 + 街道设施图纸 |
-| 2 | `book` | — | 256 Book | 作品集 p1 中下：四个书的跨页 |
-| 3 | `survey` | — | Line-Drawing Survey | 作品集 p1 右侧：TRACE 问卷 |
+| 0 | `cover` | — | Thesis 1 Final Presentation | — （整份 deck 只有这一屏用展示字号 `--t0`） |
+| 1 | `field` | Research for the 256 Book | Field Research | 图放大居中，图里原来那两句说明已经裁掉，改由你讲 |
+| 2 | `book` | Outcome of the field research | 256 Book | 40 页扫描件自己翻（`img/pages/f01…f40`），1.2 秒一页，没有控制条 |
+| 3 | `survey` | Research for the website | Line-Drawing Survey | 作品集 p1 右侧：TRACE 问卷 |
 | 4 | `prototype1` | — | Prototype 1 | 作品集 p2 左侧：手势照片 + 01–05 五个页面 |
 | 5 | `feather` | — | Paper Feather | 折纸原图（`look-up/assets/fold`）+ 四张街上的照片（原图） |
 | 6 | `cards` | Toward Prototype 2 | A Card Game | 你发的两张卡牌游戏照片 |
 | 7 | `p2a` | Prototype 2.a | NOTICE | 左文右视频，YouTube `_AqPwxEZxcc`，静音自动循环 |
 | 8 | `p2b` | Prototype 2.b | Improve the Model for Everyone | Living Archive 的 p2b-show 三张原图 |
 | 9 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 左 YouTube `lSMZauD6GKk`，右七层那张图 |
-| 10 | `archive` | — | Theme Race | 直接把 `/thesis-living-archive/race/` 开在页面里，几乎铺满整屏 |
+| 10 | `archive` | — | Play | 直接把 `/thesis-living-archive/#play` 开在页面里，几乎铺满整屏，你自己现场操作 |
 | 11 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 + 左下角 Nintendo Labo |
 | 12 | `make` | Thesis 2 · 02 | What I plan to make and test | 三句话 + 左下角鹦鹉研究 |
 | 13 | `spring` | Thesis 2 · 03 | Spring schedule | 七个节点的时间线，第一个是一月的传感器测试 |
@@ -43,7 +43,12 @@ Thesis 2 三屏的标题直接用老师作业里的说法（inquiry and position
 
 视频和 Theme Race 都只有在当前这一屏才会加载，翻走就卸掉，所以每次翻到都是从头开始（视频静音自动播，race 从 W01 重新跑）。**这三样都要联网**，教室 wifi 不稳的话先在课前把页面打开放一遍。
 
-Theme Race 是真的把那一页开在 deck 里，占掉几乎整屏，网站按投影的尺寸自己排版，上面只留一行地址说明这是你的站。
+Living Archive 那一屏是真的把 `#play` 开在 deck 里，占掉几乎整屏，网站按投影的尺寸自己排版，上面只留一行地址。
+
+两件事靠「deck 和 Living Archive 同源」才成立（线上都在 `kiara-li.github.io`，本地也在同一个端口）：
+
+- **静音**：挂 iframe 之前 deck 先写 `localStorage['la-sound'] = 'off'`，网站右上角会直接显示 Sound off。不用改 Living Archive 那个仓库。
+- **键盘**：点进网站里之后键盘事件落在 iframe 里，原来就翻不了页了。现在把同一个 keydown 也挂进 iframe 的 document，所以在里面拖完照样能按 ← →。网站自己只用 Esc，不冲突。
 
 ## 讲稿（页面里按 N 也能看到）
 
@@ -84,6 +89,7 @@ Living Archive 本身的更新（Thesis 2 Proposal 拆成 Q1–Q15 的 node、Sc
 - `img/fold-1…5.png`：`look-up/assets/fold/` 的 step1 / 2 / 4 / 6 / 12。
 - `img/feather-city-1…4.jpg`：`桌面/final lookup/yaosilei/` 的 IMG_7831、7869、7865、7855 原图（作品集里那四张是它们的裁切版）。
 - `img/cards-1.jpg` `img/cards-2.jpg` `img/p2c-objects.jpg`：你在对话里发的三张（1466×1100、1464×1084、1326×1806）。如果有更大的原图，换掉会更锐。
+- `img/pages/f01…f40.jpg`：Living Archive 的 `assets/img/256-pages/full/`，缩到 1500 宽（11 MB → 4.6 MB）。网站上是 2 秒一页，这里 1.2 秒。
 - `img/ref-labo.jpg` `img/ref-parrot.jpg`：Living Archive Q4 参考里的 `t2-refs/5-labo`、`t2-refs/4-parrot`，缩到 1200 宽。
 - `img/p2b-1…3.jpg`：Living Archive 的 `assets/img/p2b-show/full/` 里 img-6160、6151、6164，原图 2800×1867，缩到 1800 宽。
 

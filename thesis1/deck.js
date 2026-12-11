@@ -25,8 +25,17 @@
     $$('.web-body[data-site]').forEach((w) => {
       const here = on && on.contains(w);
       if (here && !w.firstElementChild) {
+        // Living Archive 和这个 deck 在同一个 origin（kiara-li.github.io，本地也是同一个端口），
+        // 所以可以直接替它把音乐盒关掉——投影的时候不要有声音。
+        try { localStorage.setItem('la-sound', 'off'); } catch (e) { /* 存储被挡住就算了 */ }
         w.innerHTML = `<iframe src="${w.dataset.site}" title="Living Archive"`
                     + ` loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+        // 点进网站里之后键盘事件就落在 iframe 里，翻不了页了。
+        // 同源，所以把同一个监听也挂进去，在里面照样能按 ← →。
+        const f = w.firstElementChild;
+        f.addEventListener('load', () => {
+          try { f.contentDocument.addEventListener('keydown', onKey); } catch (e) { /* 跨域就算了 */ }
+        });
       } else if (!here && w.firstElementChild) {
         w.innerHTML = '';
       }
@@ -43,11 +52,45 @@
         f.innerHTML = '';
       }
     });
+    // 书的内页：扫描件一页页自己翻，像视频一样，离开这一屏就停
+    $$('.flip').forEach((el) => flip(el, on && on.contains(el)));
   }
+
+  // 一帧一帧地翻书。两层图交替淡入，所以翻页不会闪。
+  const flips = new Map();
+  function flip(el, on) {
+    let st = flips.get(el);
+    if (!on) { if (st) { clearTimeout(st.t); } return; }
+    if (!st) {
+      const n = +el.dataset.n, base = el.dataset.src, ms = +el.dataset.ms || 1400;
+      const pad = (k) => String(k).padStart(2, '0');
+      // 和网站上一样，从最后一页往回翻
+      const src = (i) => `${base}/f${pad(n - (i % n))}.jpg`;
+      el.innerHTML = '<img alt="Inner pages of the 256 Book"><img alt="">';
+      st = { i: 0, n, src, ms, layers: [...el.children], front: 0, t: 0 };
+      flips.set(el, st);
+      st.layers[0].src = st.src(0);
+      st.layers[0].classList.add('on');
+      for (let k = 1; k < 4; k++) new Image().src = st.src(k);
+    }
+    clearTimeout(st.t);
+    const tick = () => {
+      st.i += 1;
+      const next = st.layers[1 - st.front];
+      next.src = st.src(st.i);
+      next.classList.add('on');
+      st.layers[st.front].classList.remove('on');
+      st.front = 1 - st.front;
+      new Image().src = st.src(st.i + 2);
+      st.t = setTimeout(tick, st.ms);
+    };
+    st.t = setTimeout(tick, st.ms);
+  }
+
   const indexOf = (id) => steps.findIndex((s) => s.id === id);
   const narrow = () => window.matchMedia('(max-width: 760px)').matches;
 
-  document.addEventListener('keydown', (e) => {
+  function onKey(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
@@ -58,7 +101,8 @@
       if (document.fullscreenElement) document.exitFullscreen();
       else document.documentElement.requestFullscreen().catch(() => {});
     }
-  });
+  }
+  document.addEventListener('keydown', onKey);
 
   // 滚轮翻页。刚打开那一下浏览器自己会扔一个滚动事件进来，所以先压住 1.2 秒，
   // 不然一进页面就自动跳到下一屏；手指蹭一下的小抖动也不算数。
