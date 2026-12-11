@@ -21,25 +21,27 @@
 
 ## 十四屏
 
-| # | id | 标签 | 标题 | 图 |
+| # | id | 功能小标题 | 标题 | 下面放什么 |
 |---|----|------|------|----|
-| 0 | `cover` | — | Thesis 1 Final Presentation | — （整份 deck 只有这一屏用展示字号 `--t0`） |
-| 1 | `field` | Research for the 256 Book | Field Research | 图放大居中，图里原来那两句说明已经裁掉，改由你讲 |
-| 2 | `book` | Outcome of the field research | 256 Book | 40 页扫描件自己翻（`img/pages/f01…f40`），1.2 秒一页，没有控制条 |
-| 3 | `survey` | Research for the website | Line-Drawing Survey | 作品集 p1 右侧：TRACE 问卷 |
-| 4 | `prototype1` | — | Prototype 1 | 作品集 p2 左侧：手势照片 + 01–05 五个页面 |
-| 5 | `feather` | — | Paper Feather | 折纸原图（`look-up/assets/fold`）+ 四张街上的照片（原图） |
-| 6 | `cards` | Toward Prototype 2 | A Card Game | 你发的两张卡牌游戏照片 |
-| 7 | `p2a` | Prototype 2.a | NOTICE | 左文右视频，YouTube `_AqPwxEZxcc`，静音自动循环 |
-| 8 | `p2b` | Prototype 2.b | Improve the Model for Everyone | Living Archive 的 p2b-show 三张原图 |
-| 9 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 左 YouTube `lSMZauD6GKk`，右七层那张图 |
-| 10 | `archive` | — | Play | 直接把 `/thesis-living-archive/#play` 开在页面里，几乎铺满整屏，你自己现场操作 |
-| 11 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 + 左下角 Nintendo Labo |
-| 12 | `make` | Thesis 2 · 02 | What I plan to make and test | 三句话 + 左下角鹦鹉研究 |
-| 13 | `spring` | Thesis 2 · 03 | Spring schedule | 七个节点的时间线，第一个是一月的传感器测试 |
+| 0 | `cover` | — | Thesis 1 Final Presentation | 整份 deck 只有这一屏用展示字号 `--t0` |
+| 1 | `field` | Research for the 256 Book | Field Research | 一张大图，图里原来那两句说明已裁掉 |
+| 2 | `book` | Outcome of the field research | 256 Book | 40 页扫描件自己翻（`img/pages`），1.2 秒一页 |
+| 3 | `survey` | Research for the website | Line-Drawing Survey | 两张原始 TRACE 问卷，**反色**（Adelaide / Yakutsk），英文的 |
+| 4 | `prototype1` | Outcome of the survey | Prototype 1 | 左：手框那张原图；右：01–05 五个页面那一条 |
+| 5 | `feather` | Bringing people to the site | Paper Feather | 三个一样大的正方形：折纸步骤在转 / 街上那组慢慢切 / 鸽子和羽毛的视频 |
+| 6 | `cards` | Toward Prototype 2 | A Card Game | 两张，裁成同一比例，正好把下半屏铺满 |
+| 7 | `p2b` | Prototype 2.b | Improve the Model for Everyone | 三张，裁成 5:4、主体摆正、放大 |
+| 8 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 只有视频，放中间 |
+| 9 | `archive` | — | Play | `/thesis-living-archive/#play` 开在页面里，你自己现场操作 |
+| 10 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 + 左下角 Nintendo Labo |
+| 11 | `make` | Thesis 2 · 02 | What I plan to make and test | 三句话 + 左下角鹦鹉研究 |
+| 12 | `spring` | Thesis 2 · 03 | Spring schedule | 七个节点的时间线 |
+
+12/9 office hours 之后：**Look Up 和 Prototype 2 那几屏的句子全删了**，只留功能小标题 + 标题，图放到最大。
+Pascal 说这几页你人就在旁边讲，文字没人读；Thesis 2 那三屏是未来、还没有图，所以留文字。
+原来的 `p2a` NOTICE 整屏删掉了（他也同意那页讲的是另一个问题）。
 
 Thesis 2 三屏的标题直接用老师作业里的说法（inquiry and position / what you plan to make and test / your spring schedule）。
-`p2b` 原来叫 Stickers，现在用你贴出去的那块告示自己的标题当项目名——想换随时告诉我。
 
 视频和 Theme Race 都只有在当前这一屏才会加载，翻走就卸掉，所以每次翻到都是从头开始（视频静音自动播，race 从 W01 重新跑）。**这三样都要联网**，教室 wifi 不稳的话先在课前把页面打开放一遍。
 

@@ -52,8 +52,14 @@
         f.innerHTML = '';
       }
     });
-    // 书的内页：扫描件一页页自己翻，像视频一样，离开这一屏就停
+    // 书的内页、折纸的步骤：一张张自己翻，像视频一样，离开这一屏就停
     $$('.flip').forEach((el) => flip(el, on && on.contains(el)));
+    // 本地视频：进来从头静音播，走了就停
+    $$('video[data-vid]').forEach((v) => {
+      const here = on && on.contains(v);
+      if (here) { try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {}); }
+      else v.pause();
+    });
   }
 
   // 一帧一帧地翻书。两层图交替淡入，所以翻页不会闪。
@@ -63,9 +69,11 @@
     if (!on) { if (st) { clearTimeout(st.t); } return; }
     if (!st) {
       const n = +el.dataset.n, base = el.dataset.src, ms = +el.dataset.ms || 1400;
-      const pad = (k) => String(k).padStart(2, '0');
-      // 和网站上一样，从最后一页往回翻
-      const src = (i) => `${base}/f${pad(n - (i % n))}.jpg`;
+      const pre = el.dataset.pre || 'f', ext = el.dataset.ext || 'jpg';
+      const pad = el.dataset.pad === '0' ? String : (k) => String(k).padStart(2, '0');
+      // 书和网站上一样从最后一页往回翻；折纸步骤 data-up 从第一步往后走
+      const up = el.dataset.up === '1';
+      const src = (i) => `${base}/${pre}${pad(up ? (i % n) + 1 : n - (i % n))}.${ext}`;
       el.innerHTML = '<img alt="Inner pages of the 256 Book"><img alt="">';
       st = { i: 0, n, src, ms, layers: [...el.children], front: 0, t: 0 };
       flips.set(el, st);
