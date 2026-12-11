@@ -33,9 +33,21 @@
         // 点进网站里之后键盘事件就落在 iframe 里，翻不了页了。
         // 同源，所以把同一个监听也挂进去，在里面照样能按 ← →。
         const f = w.firstElementChild;
-        f.addEventListener('load', () => {
-          try { f.contentDocument.addEventListener('keydown', onKey); } catch (e) { /* 跨域就算了 */ }
-        });
+        // 同源的话，把同一个 keydown 挂进 iframe，在网站里也能按 ← →。
+        // load 不一定赶得上（缓存过就已经触发了），所以头几秒再试几次。
+        const inject = () => {
+          try {
+            const d = f.contentDocument;
+            if (!d || d.__deckKeys) return !!(d && d.__deckKeys);
+            d.addEventListener('keydown', onKey);
+            d.__deckKeys = true;
+            return true;
+          } catch (e) { return false; }   // 跨域，走下面两道保险
+        };
+        f.addEventListener('load', inject);
+        [0, 300, 900, 2000, 4000].forEach((ms) => setTimeout(inject, ms));
+        // 保险二：鼠标一离开网站就把焦点要回来，这样键盘立刻又归 deck 管
+        f.addEventListener('mouseleave', () => window.focus());
       } else if (!here && w.firstElementChild) {
         w.innerHTML = '';
       }
@@ -45,10 +57,17 @@
       if (here && !f.firstElementChild) {
         const id = f.dataset.yt;
         const q = 'autoplay=1&mute=1&controls=0&loop=1&playlist=' + id
-                + '&playsinline=1&rel=0&modestbranding=1';
+                + '&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1';
         f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}"`
-                    + ` allow="autoplay; encrypted-media" allowfullscreen title="Demo video"></iframe>`;
+                    + ` allow="autoplay; encrypted-media" allowfullscreen title="Demo video"></iframe>`
+                    + '<div class="veil"></div>';
+        // 开场那几秒 YouTube 会亮频道名，等它播起来再把黑布揭开
+        f.classList.remove('ready');
+        clearTimeout(f._veil);
+        f._veil = setTimeout(() => f.classList.add('ready'), 2200);
       } else if (!here && f.firstElementChild) {
+        clearTimeout(f._veil);
+        f.classList.remove('ready');
         f.innerHTML = '';
       }
     });
@@ -111,19 +130,25 @@
     }
   }
   document.addEventListener('keydown', onKey);
+  // 在嵌进来的网站里点过之后，焦点就落在 iframe 里了。
+  // 只要碰一下 deck 自己的地方（网站四周留的那圈黑边）就把焦点要回来。
+  ['pointerdown', 'pointermove'].forEach((ev) =>
+    document.addEventListener(ev, (e) => {
+      if (e.target.tagName !== 'IFRAME') window.focus();
+    }, { passive: true }));
 
-  // 滚轮翻页。刚打开那一下浏览器自己会扔一个滚动事件进来，所以先压住 1.2 秒，
-  // 不然一进页面就自动跳到下一屏；手指蹭一下的小抖动也不算数。
+  // 滚轮翻页。刚打开那一下浏览器自己会扔一个滚动事件进来，所以先压住 1.2 秒。
+  // 门槛调得很高（要连着滚一大段才算一次）：讲的时候手蹭到触控板不能跳页。
   let wheelAt = performance.now() + 400, wheelSum = 0;
   window.addEventListener('wheel', (e) => {
     if (narrow()) return;
     e.preventDefault();
     const now = performance.now();
-    if (now - wheelAt < 800) return;
+    if (now - wheelAt < 1000) return;
     if (Math.abs(e.deltaY) < 4) return;
     if (wheelSum && Math.sign(e.deltaY) !== Math.sign(wheelSum)) wheelSum = 0;
     wheelSum += e.deltaY;
-    if (Math.abs(wheelSum) > 90) { go(cur + Math.sign(wheelSum)); wheelAt = now; wheelSum = 0; }
+    if (Math.abs(wheelSum) > 320) { go(cur + Math.sign(wheelSum)); wheelAt = now; wheelSum = 0; }
   }, { passive: false });
 
   let touch = null;
@@ -141,6 +166,10 @@
     if (e.children.length) return;
     e.textContent = e.textContent.replace(/\s+(\S+)\s*$/, ' $1');
   });
+
+  // Archive 那一屏右下角的按钮：键盘万一被嵌进去的网站吃掉，点它一定能走
+  $$('.nextbtn').forEach((b) => b.addEventListener('click', () => { window.focus(); go(cur + 1); }));
+  $$('.prevbtn').forEach((b) => b.addEventListener('click', () => { window.focus(); go(cur - 1); }));
 
   const start = indexOf(location.hash.slice(1));
   go(start >= 0 ? start : 0);

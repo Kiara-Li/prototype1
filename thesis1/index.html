@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kiara Li · Thesis 1 Final Presentation</title>
-<link rel="stylesheet" href="deck.css?v=11">
+<link rel="stylesheet" href="deck.css?v=20">
 </head>
 <body>
 <!-- Thesis 1 · Final Presentation（12/11）
@@ -76,10 +76,10 @@
       <p class="label">Bringing people to the site</p>
       <h2 class="t1">Paper Feather</h2>
     </div>
-    <div class="cols square">
-      <div class="flip" data-src="img" data-pre="fold-" data-pad="0" data-ext="png" data-n="5" data-ms="620" data-up="1"></div>
-      <div class="flip" data-src="img/street" data-pre="s" data-pad="0" data-n="6" data-ms="2200" data-up="1"></div>
-      <video data-vid src="video/feather.mp4" poster="video/feather.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="cols stair">
+      <div class="flip" style="--h: 17" data-src="img" data-pre="fold-" data-pad="0" data-ext="png" data-n="5" data-ms="620" data-up="1"></div>
+      <div class="flip" style="--h: 23" data-src="img/street" data-pre="s" data-pad="0" data-n="6" data-ms="2200" data-up="1"></div>
+      <figure style="--h: 29"><video data-vid src="video/feather.mp4" poster="video/feather.jpg" muted loop playsinline preload="metadata"></video></figure>
     </div>
   </section>
 
@@ -103,10 +103,10 @@
       <p class="label">Prototype 2.b</p>
       <h2 class="t1">Improve the Model for Everyone</h2>
     </div>
-    <div class="cols even">
-      <figure><img src="img/p2b-1.jpg" alt="A yellow notice in the stairwell reproducing an updated Terms of Service dialog"></figure>
-      <figure><img src="img/p2b-2.jpg" alt="Someone stopping to read the notice in the stairwell"></figure>
-      <figure><img src="img/p2b-3.jpg" alt="The notice with a comment written over it"></figure>
+    <div class="cols stair">
+      <figure style="--h: 19"><img src="img/p2b-loc.jpg" alt="The location notice with FUCK AI written over it"></figure>
+      <figure style="--h: 23"><img src="img/p2b-tos.jpg" alt="A yellow notice reproducing an updated Terms of Service dialog"></figure>
+      <figure style="--h: 27.4"><img src="img/p2b-nancy.jpg" alt="Someone stopping to read the notice in the stairwell"></figure>
     </div>
   </section>
 
@@ -124,22 +124,22 @@
 
   <!-- ============================================ 10 Living Archive · Theme Race -->
   <section class="step site-slide" id="archive"
-    data-notes="This is my Living Archive. I want to show how my idea changed across the sixteen weeks. This view is the Theme Race: the themes overtake each other week by week. The city and pigeons lead at the start, then unseen actions, then AI — and pigeons and animals keep coming back. Watching it, you can see the whole semester circling the same thing from different sides, which is how I ended up where I am going next: how actions migrate in interaction design — pulling, swiping, hovering, gestures we already knew from the physical world that ended up on screens — and what happens if that same migration starts from an animal instead.">
-    <div class="web-bar">
-      <span>kiara-li.github.io/thesis-living-archive</span>
-      <span>Living Archive · Play</span>
-    </div>
+    data-notes="This is my Living Archive. I want to show how my idea changed across the sixteen weeks — the themes overtake each other week by week. The city and pigeons lead at the start, then unseen actions, then AI, and pigeons and animals keep coming back. Watching it, you can see the whole semester circling the same thing from different sides, which is how I ended up where I am going next: how actions migrate in interaction design — pulling, swiping, hovering, gestures we already knew from the physical world that ended up on screens — and what happens if that same migration starts from an animal instead.">
     <div class="web-body" data-site="https://kiara-li.github.io/thesis-living-archive/#play"></div>
+    <div class="deckbtns">
+      <button class="prevbtn" type="button">← Back</button>
+      <button class="nextbtn" type="button">Next →</button>
+    </div>
   </section>
 
   <!-- ============================================ 11 Thesis 2 · 研究问题与立场 -->
-  <section class="step split" id="inquiry"
+  <section class="step stack" id="inquiry"
     data-notes="So, Thesis 2. What I want to investigate: if an interface's language didn't come from how humans interact with physical objects, but was redesigned from an animal's point of view, how would that interface grow? What I want people to notice: how much of the way we interact today has migrated from what we see, what we get, and our habits — and what new directions it could open up when we take it across species. And my position: I believe interaction can do much more than the screen, and our future doesn't only include humans. The form I am after is something like Nintendo Labo: cheap material plus a device you already own, turned into a new possibility.">
     <div class="col-text">
       <p class="label">Thesis 2 · 01</p>
       <h2 class="t1">Inquiry and position</h2>
     </div>
-    <div class="says">
+    <div class="cols says">
       <div class="st">
         <p class="label">What I want to investigate</p>
         <p class="t2">If an interface’s language didn’t come from how humans interact with physical objects, but was redesigned from an animal’s point of view, how would that interface grow?</p>
@@ -153,20 +153,20 @@
         <p class="t2">I believe interaction can do much more than the screen, and our future doesn’t only include humans.</p>
       </div>
     </div>
-    <figure class="ref left">
+    <figure class="ref">
       <img src="img/ref-labo.jpg" alt="A Nintendo Labo cardboard kit with a Joy-Con fitted into it">
       <figcaption>Nintendo Labo</figcaption>
     </figure>
   </section>
 
   <!-- ============================================ 12 Thesis 2 · 做什么、测什么 -->
-  <section class="step split" id="make"
+  <section class="step stack" id="make"
     data-notes="What I plan to make and test. Using the phone people already have, and its gyroscope and other built-in sensors, I'll build an extension: a device shaped around an animal's body and habits, with an interaction design made for them. Cheap, recyclable material. Visitors at a science museum can try it, put it together themselves, attach their own phone, and take it home for their pets to actually use. People can also try it the way an animal would. I'll test it with my friends' dogs, cats and parrots, and with people trying the animal version. There is research where parrots play tablet games made for human fingers; what I want is the other direction — a parrot grips hard with its feet, so the interaction should start from the foot.">
     <div class="col-text">
       <p class="label">Thesis 2 · 02</p>
       <h2 class="t1">What I plan to make and test</h2>
     </div>
-    <div class="says">
+    <div class="cols says">
       <div class="st">
         <p class="label">What I’ll make</p>
         <p class="t2">Using the phone people already have, and its gyroscope and other built-in sensors, an extension: a device shaped around an animal’s body and habits, with an interaction design made for them.</p>
@@ -180,14 +180,14 @@
         <p class="t2">With my friends’ dogs, cats and parrots, and with people trying the animal version.</p>
       </div>
     </div>
-    <figure class="ref left">
+    <figure class="ref">
       <img src="img/ref-parrot.jpg" alt="A parrot tapping a tablet screen in the Kleinberger touchscreen study">
       <figcaption>Parrot study</figcaption>
     </figure>
   </section>
 
   <!-- ============================================ 13 Thesis 2 · 春季时间线 -->
-  <section class="step timeline-slide" id="spring"
+  <section class="step stack timeline-slide" id="spring"
     data-notes="And my spring. The first thing I'll do, the week of January 5th, is a cardboard and phone test: what can the gyroscope, the accelerometer, the camera and the mic still pick up through paper? Then I film friends' pets and note each species' body actions, and reach out to Harpreet Sareen at Parsons, who worked on TamagoPhone. At the kickoff I show the sensor test and pick two or three species. First animal prototype in early February, tested with a friend's pet, shared at Thesis Exchange. Then a second species, the human version where people use the animal gestures, and the take-home cardboard kit. Early March is the visual system and the layout of the museum table, then the dry submission, then the catalog. April is the final reviews and the Thesis Fair: a table with mechanisms to play with and kits to take home.">
     <div class="head">
       <div class="col-text">
@@ -238,6 +238,6 @@
 </main>
 
 <div id="notes"></div>
-<script src="deck.js?v=4"></script>
+<script src="deck.js?v=8"></script>
 </body>
 </html>

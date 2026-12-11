@@ -28,13 +28,13 @@
 | 2 | `book` | Outcome of the field research | 256 Book | 40 页扫描件自己翻（`img/pages`），1.2 秒一页 |
 | 3 | `survey` | Research for the website | Line-Drawing Survey | 两张原始 TRACE 问卷，**反色**（Adelaide / Yakutsk），英文的 |
 | 4 | `prototype1` | Outcome of the survey | Prototype 1 | 左：手框那张原图；右：01–05 五个页面那一条 |
-| 5 | `feather` | Bringing people to the site | Paper Feather | 三个一样大的正方形：折纸步骤在转 / 街上那组慢慢切 / 鸽子和羽毛的视频 |
+| 5 | `feather` | Bringing people to the site | Paper Feather | 三块底边对齐、一块比一块高：折纸步骤在转 / 街上那组慢慢切 / 鸽子和羽毛的视频 |
 | 6 | `cards` | Toward Prototype 2 | A Card Game | 两张，裁成同一比例，正好把下半屏铺满 |
-| 7 | `p2b` | Prototype 2.b | Improve the Model for Everyone | 三张，裁成 5:4、主体摆正、放大 |
+| 7 | `p2b` | Prototype 2.b | Improve the Model for Everyone | 三张底边对齐往上走：FUCK AI / Updated Terms / Nancy，一块比一块大 |
 | 8 | `p2c` | Prototype 2.c · Final | Pull to Refresh | 只有视频，放中间 |
-| 9 | `archive` | — | Play | `/thesis-living-archive/#play` 开在页面里，你自己现场操作 |
-| 10 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话 + 左下角 Nintendo Labo |
-| 11 | `make` | Thesis 2 · 02 | What I plan to make and test | 三句话 + 左下角鹦鹉研究 |
+| 9 | `archive` | — | — | `/thesis-living-archive/#play` 几乎满屏，没有标题也没有地址栏；右下角 ← BACK / NEXT → |
+| 10 | `inquiry` | Thesis 2 · 01 | Inquiry and position | 三句话并排、底边对齐 + 右上角 Nintendo Labo |
+| 11 | `make` | Thesis 2 · 02 | What I plan to make and test | 三句话并排、底边对齐 + 右上角鹦鹉研究 |
 | 12 | `spring` | Thesis 2 · 03 | Spring schedule | 七个节点的时间线 |
 
 12/9 office hours 之后：**Look Up 和 Prototype 2 那几屏的句子全删了**，只留功能小标题 + 标题，图放到最大。
@@ -99,3 +99,18 @@ Living Archive 本身的更新（Thesis 2 Proposal 拆成 Q1–Q15 的 node、Sc
 
 Neue Haas Grotesk（45 Light 正文 / 65 Medium 标题）在这台电脑上没找到字体文件，页面里写的是「本机装了就用，没装退回 Helvetica Neue」。Helvetica Neue 是它的同源字体，形状最接近，投影上几乎看不出差别。如果你手上有 NHG 的 woff2 / otf，丢进 `fonts/` 我再接上去。
 TWK Everett Mono Thin 已经从 `~/Downloads/TWKEverettMono.zip` 取了 woff2 放进 `fonts/`，小标签用的就是它。
+
+
+## 两个要记住的坑
+
+**阶梯那两行（`.cols.stair`，Paper Feather 和 2.b）**
+高度写在行内 `style="--h: 23"`，单位是网格 `--u`，不是百分比。用百分比会和行高互相依赖，整行会撑爆、图全部跑到屏幕外。
+类名也别再叫 `step`：`.step` 是「每一屏」的类名，撞上之后整行会被当成一张幻灯片拿到 `position:absolute; opacity:0`，直接消失。
+三块的宽度加起来不能超过 85u（左右两条边距之间），现在 2.b 是 84.5u，已经顶到头了——这就是为什么上面还空着一截，没有别的办法，除非把图裁得更方。
+
+**Archive 那一屏的键盘**
+在嵌进来的网站里点过之后，焦点就落在 iframe 里，`←` `→` 不一定还能翻页。做了四层保险：
+往网站写 `localStorage['la-sound'] = 'off'` 顺手静音；把 deck 自己的 `keydown` 塞进 iframe 的 document（同源才行，线上和本地都是同源）；鼠标移出 iframe 就 `window.focus()`；
+最后是右下角那两个按钮 ← BACK / NEXT →，键盘再怎么失灵，点它一定能走。讲的时候记得有这两个按钮。
+
+滚轮翻页的门槛调得很高（要连着滚一大段才算一次），现场手蹭到触控板不会跳页。
